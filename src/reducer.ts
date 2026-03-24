@@ -13,6 +13,7 @@ import {
 import { isActive } from "./util";
 import * as Actions from "./actions";
 import { Model, updateCellValue, createFormulaParser } from "./engine";
+import { parsePastedText } from "./paste";
 
 export const INITIAL_STATE: Types.StoreState = {
   active: null,
@@ -178,7 +179,7 @@ export default function reducer(
         return state;
       }
 
-      const copied = Matrix.split(text, (value) => ({ value }));
+      const copied = parsePastedText(text);
       const copiedSize = Matrix.getSize(copied);
 
       const selectedRange = state.selected.toRange(state.model.data);

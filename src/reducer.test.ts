@@ -227,6 +227,133 @@ describe("reducer", () => {
   });
 });
 
+describe("paste", () => {
+  test("keeps literal double quotes when pasting a single value", () => {
+    const state: Types.StoreState = {
+      ...INITIAL_STATE,
+      active: Point.ORIGIN,
+      model: new Model(createFormulaParser, createEmptyMatrix(1, 1)),
+      selected: new RangeSelection(new PointRange(Point.ORIGIN, Point.ORIGIN)),
+    };
+
+    const nextState = reducer(state, Actions.paste('"Value"'));
+
+    expect(Matrix.get(Point.ORIGIN, nextState.model.data)).toEqual({
+      value: '"Value"',
+    });
+    expect(Matrix.get(Point.ORIGIN, nextState.model.evaluatedData)).toEqual({
+      value: '"Value"',
+    });
+  });
+
+  test("keeps legacy behavior for quoted numeric single values", () => {
+    const state: Types.StoreState = {
+      ...INITIAL_STATE,
+      active: Point.ORIGIN,
+      model: new Model(createFormulaParser, createEmptyMatrix(1, 1)),
+      selected: new RangeSelection(new PointRange(Point.ORIGIN, Point.ORIGIN)),
+    };
+
+    const nextState = reducer(state, Actions.paste('"123"'));
+
+    expect(Matrix.get(Point.ORIGIN, nextState.model.data)).toEqual({
+      value: "123",
+    });
+  });
+
+  test("keeps escaped quotes as raw text when pasting a single value", () => {
+    const state: Types.StoreState = {
+      ...INITIAL_STATE,
+      active: Point.ORIGIN,
+      model: new Model(createFormulaParser, createEmptyMatrix(1, 1)),
+      selected: new RangeSelection(new PointRange(Point.ORIGIN, Point.ORIGIN)),
+    };
+
+    const nextState = reducer(
+      state,
+      Actions.paste('"He said ""hello"""')
+    );
+
+    expect(Matrix.get(Point.ORIGIN, nextState.model.data)).toEqual({
+      value: '"He said ""hello"""',
+    });
+  });
+
+  test("preserves literal quotes in simple quoted multi-cell fields", () => {
+    const state: Types.StoreState = {
+      ...INITIAL_STATE,
+      active: Point.ORIGIN,
+      model: new Model(createFormulaParser, createEmptyMatrix(1, 2)),
+      selected: new RangeSelection(new PointRange(Point.ORIGIN, Point.ORIGIN)),
+    };
+
+    const nextState = reducer(state, Actions.paste('"aa"\ta'));
+
+    expect(Matrix.get(Point.ORIGIN, nextState.model.data)).toEqual({
+      value: '"aa"',
+    });
+    expect(
+      Matrix.get({ row: Point.ORIGIN.row, column: Point.ORIGIN.column + 1 }, nextState.model.data)
+    ).toEqual({
+      value: "a",
+    });
+  });
+
+  test("unquotes quoted fields that protect tab separators", () => {
+    const state: Types.StoreState = {
+      ...INITIAL_STATE,
+      active: Point.ORIGIN,
+      model: new Model(createFormulaParser, createEmptyMatrix(1, 2)),
+      selected: new RangeSelection(new PointRange(Point.ORIGIN, Point.ORIGIN)),
+    };
+
+    const nextState = reducer(state, Actions.paste('"Value\t1"\tValue2'));
+
+    expect(Matrix.get(Point.ORIGIN, nextState.model.data)).toEqual({
+      value: "Value\t1",
+    });
+    expect(
+      Matrix.get({ row: Point.ORIGIN.row, column: Point.ORIGIN.column + 1 }, nextState.model.data)
+    ).toEqual({
+      value: "Value2",
+    });
+  });
+
+  test("preserves literal quotes in real-world multi-row paste", () => {
+    const state: Types.StoreState = {
+      ...INITIAL_STATE,
+      active: Point.ORIGIN,
+      model: new Model(createFormulaParser, createEmptyMatrix(5, 5)),
+      selected: new RangeSelection(new PointRange(Point.ORIGIN, Point.ORIGIN)),
+    };
+    const text = [
+      '"aa"\ta\tDrugA\tDrugA\t',
+      '"aa"\ta\tDrugA\tDrugA\t',
+      '"aa"\ta\tDrugA\tDrugA\t',
+      '\t\tDrugA\tDrugA\tDrugA',
+      '\t\t\tDrugA\tDrugA',
+    ].join("\n");
+
+    const nextState = reducer(state, Actions.paste(text));
+
+    expect(Matrix.get({ row: 0, column: 0 }, nextState.model.data)).toEqual({
+      value: '"aa"',
+    });
+    expect(Matrix.get({ row: 1, column: 0 }, nextState.model.data)).toEqual({
+      value: '"aa"',
+    });
+    expect(Matrix.get({ row: 2, column: 0 }, nextState.model.data)).toEqual({
+      value: '"aa"',
+    });
+    expect(Matrix.get({ row: 3, column: 2 }, nextState.model.data)).toEqual({
+      value: "DrugA",
+    });
+    expect(Matrix.get({ row: 4, column: 3 }, nextState.model.data)).toEqual({
+      value: "DrugA",
+    });
+  });
+});
+
 describe("hasKeyDownHandler", () => {
   const cases = [
     ["returns true for handled key", INITIAL_STATE, "Enter", true],
