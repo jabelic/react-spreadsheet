@@ -31,7 +31,7 @@ export const INITIAL_STATE: Types.StoreState = {
 
 export default function reducer(
   state: Types.StoreState,
-  action: Actions.Action
+  action: Actions.Action,
 ): Types.StoreState {
   switch (action.type) {
     case Actions.SET_DATA: {
@@ -257,7 +257,7 @@ export default function reducer(
         acc.data = Matrix.set(
           nextPoint,
           { value: undefined, ...currentCell, ...cell },
-          nextData
+          nextData,
         );
         acc.commit = commit;
       }
@@ -269,7 +269,7 @@ export default function reducer(
           new PointRange(active, {
             row: active.row + copiedSize.rows - 1,
             column: active.column + copiedSize.columns - 1,
-          })
+          }),
         ),
         copied: null,
         cut: false,
@@ -434,7 +434,7 @@ export const go =
 
 export type KeyDownHandler = (
   state: Types.StoreState,
-  event: React.KeyboardEvent
+  event: React.KeyboardEvent,
 ) => Types.StoreState | void;
 
 type KeyDownHandlers = {
@@ -477,7 +477,7 @@ const shiftKeyDownHandlers: KeyDownHandlers = {
       state.selected,
       state.active,
       state.model.data,
-      Direction.Top
+      Direction.Top,
     ),
   }),
   ArrowDown: (state) => ({
@@ -486,7 +486,7 @@ const shiftKeyDownHandlers: KeyDownHandlers = {
       state.selected,
       state.active,
       state.model.data,
-      Direction.Bottom
+      Direction.Bottom,
     ),
   }),
   ArrowLeft: (state) => ({
@@ -495,7 +495,7 @@ const shiftKeyDownHandlers: KeyDownHandlers = {
       state.selected,
       state.active,
       state.model.data,
-      Direction.Left
+      Direction.Left,
     ),
   }),
   ArrowRight: (state) => ({
@@ -504,7 +504,7 @@ const shiftKeyDownHandlers: KeyDownHandlers = {
       state.selected,
       state.active,
       state.model.data,
-      Direction.Right
+      Direction.Right,
     ),
   }),
   Tab: go(0, -1),
@@ -515,7 +515,7 @@ const metaKeyDownHandlers: KeyDownHandlers = {};
 
 export function getKeyDownHandler(
   state: Types.StoreState,
-  event: React.KeyboardEvent
+  event: React.KeyboardEvent,
 ): KeyDownHandler | undefined {
   const { key } = event;
   let handlers;
@@ -542,7 +542,7 @@ export function getKeyDownHandler(
 /** Returns whether the reducer has a handler for the given keydown event */
 export function hasKeyDownHandler(
   state: Types.StoreState,
-  event: React.KeyboardEvent
+  event: React.KeyboardEvent,
 ): boolean {
   return getKeyDownHandler(state, event) !== undefined;
 }
@@ -564,7 +564,7 @@ export function modifyEdge<T extends Selection>(
   selection: T,
   active: Point.Point | null,
   data: Matrix.Matrix<unknown>,
-  direction: Direction
+  direction: Direction,
 ): T {
   if (!active) {
     return selection;
@@ -574,7 +574,7 @@ export function modifyEdge<T extends Selection>(
       selection,
       active,
       data,
-      direction
+      direction,
     );
     // @ts-expect-error
     return nextSelection;
@@ -594,7 +594,7 @@ export function modifyRangeSelectionEdge(
   rangeSelection: RangeSelection,
   active: Point.Point,
   data: Matrix.Matrix<unknown>,
-  edge: Direction
+  edge: Direction,
 ): RangeSelection {
   const field =
     edge === Direction.Left || edge === Direction.Right ? "column" : "row";
@@ -612,7 +612,7 @@ export function modifyRangeSelectionEdge(
 
   const nextRange = new PointRange(
     rangeSelection.range.start,
-    rangeSelection.range.end
+    rangeSelection.range.end,
   );
 
   nextRange[keyToModify][field] += delta;
@@ -626,7 +626,7 @@ export function modifyEntireRowsSelection(
   selection: EntireRowsSelection,
   active: Point.Point,
   data: Matrix.Matrix<unknown>,
-  edge: Direction
+  edge: Direction,
 ): EntireRowsSelection {
   if (edge === Direction.Left || edge === Direction.Right) {
     return selection;
@@ -646,7 +646,7 @@ export function modifyEntireRowsSelection(
   }
   const nextSelection = new EntireRowsSelection(
     Math.max(newSelectionData.start, 0),
-    Math.max(newSelectionData.end, 0)
+    Math.max(newSelectionData.end, 0),
   );
   return nextSelection.normalizeTo(data);
 }
@@ -655,7 +655,7 @@ export function modifyEntireColumnsSelection(
   selection: EntireColumnsSelection,
   active: Point.Point,
   data: Matrix.Matrix<unknown>,
-  edge: Direction
+  edge: Direction,
 ): EntireColumnsSelection {
   if (edge === Direction.Top || edge === Direction.Bottom) {
     return selection;
@@ -675,7 +675,7 @@ export function modifyEntireColumnsSelection(
   }
   const nextSelection = new EntireColumnsSelection(
     Math.max(newSelectionData.start, 0),
-    Math.max(newSelectionData.end, 0)
+    Math.max(newSelectionData.end, 0),
   );
   return nextSelection.normalizeTo(data);
 }

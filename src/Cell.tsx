@@ -29,7 +29,7 @@ export const Cell: React.FC<Types.CellComponentProps> = ({
       row,
       column,
     }),
-    [row, column]
+    [row, column],
   );
 
   const handleMouseDown = React.useCallback(
@@ -44,7 +44,7 @@ export const Cell: React.FC<Types.CellComponentProps> = ({
         }
       }
     },
-    [mode, setCellDimensions, point, select, activate]
+    [mode, setCellDimensions, point, select, activate],
   );
 
   const handleMouseOver = React.useCallback(
@@ -54,7 +54,7 @@ export const Cell: React.FC<Types.CellComponentProps> = ({
         select(point);
       }
     },
-    [setCellDimensions, select, dragging, point]
+    [setCellDimensions, select, dragging, point],
   );
 
   React.useEffect(() => {
@@ -94,7 +94,7 @@ export const Cell: React.FC<Types.CellComponentProps> = ({
 };
 
 export const enhance = (
-  CellComponent: React.ComponentType<Types.CellComponentProps>
+  CellComponent: React.ComponentType<Types.CellComponentProps>,
 ): React.FC<
   Omit<
     Types.CellComponentProps,
@@ -117,34 +117,34 @@ export const enhance = (
         row,
         column,
       }),
-      [row, column]
+      [row, column],
     );
     const setCellData = React.useCallback(
       (data: Types.CellBase) => dispatch(Actions.setCellData(point, data)),
-      [dispatch, point]
+      [dispatch, point],
     );
     const select = React.useCallback(
       (point: Point.Point) => dispatch(Actions.select(point)),
-      [dispatch]
+      [dispatch],
     );
     const activate = React.useCallback(
       (point: Point.Point) => dispatch(Actions.activate(point)),
-      [dispatch]
+      [dispatch],
     );
     const setCellDimensions = React.useCallback(
       (point: Point.Point, dimensions: Types.Dimensions) =>
         dispatch(Actions.setCellDimensions(point, dimensions)),
-      [dispatch]
+      [dispatch],
     );
     const active = useSelector((state) => isActive(state.active, point));
     const mode = useSelector((state) => (active ? state.mode : "view"));
     const data = useSelector((state) => Matrix.get(point, state.model.data));
     const evaluatedData = useSelector((state) =>
-      Matrix.get(point, state.model.evaluatedData)
+      Matrix.get(point, state.model.evaluatedData),
     );
 
     const selected = useSelector((state) =>
-      state.selected.has(state.model.data, point)
+      state.selected.has(state.model.data, point),
     );
     const dragging = useSelector((state) => state.dragging);
     const copied = useSelector((state) => state.copied?.has(point) || false);

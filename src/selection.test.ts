@@ -17,7 +17,7 @@ const EXAMPLE_DATA_ROWS_COUNT = 4;
 const EXAMPLE_DATA_COLUMNS_COUNT = 4;
 const EXAMPLE_DATA = Matrix.createEmpty(
   EXAMPLE_DATA_ROWS_COUNT,
-  EXAMPLE_DATA_COLUMNS_COUNT
+  EXAMPLE_DATA_COLUMNS_COUNT,
 );
 const EXAMPLE_DATA_MAX_POINT = Matrix.maxPoint(EXAMPLE_DATA);
 const EXAMPLE_NON_EXISTING_POINT: Point.Point = {
@@ -33,12 +33,12 @@ describe("new EntireRowsSelection()", () => {
   });
   test("throws for invalid start", () => {
     expect(() => new EntireRowsSelection(-1, 0)).toThrow(
-      new InvalidIndexError("start")
+      new InvalidIndexError("start"),
     );
   });
   test("throws for invalid end", () => {
     expect(() => new EntireRowsSelection(0, -1)).toThrow(
-      new InvalidIndexError("end")
+      new InvalidIndexError("end"),
     );
   });
 });
@@ -51,12 +51,12 @@ describe("new EntireColumnsSelection()", () => {
   });
   test("throws for invalid start", () => {
     expect(() => new EntireColumnsSelection(-1, 0)).toThrow(
-      new InvalidIndexError("start")
+      new InvalidIndexError("start"),
     );
   });
   test("throws for invalid end", () => {
     expect(() => new EntireColumnsSelection(0, -1)).toThrow(
-      new InvalidIndexError("end")
+      new InvalidIndexError("end"),
     );
   });
 });
@@ -68,7 +68,7 @@ describe("EntireWorksheetSelection", () => {
   test("toRange() returns the range of entire worksheet", () => {
     const selection = new EntireWorksheetSelection();
     expect(selection.toRange(EXAMPLE_DATA)).toEqual(
-      getMatrixRange(EXAMPLE_DATA)
+      getMatrixRange(EXAMPLE_DATA),
     );
   });
   test("normalizeTo() returns the same object", () => {
@@ -88,7 +88,7 @@ describe("EntireWorksheetSelection", () => {
   test("size() returns the size of entire worksheet", () => {
     const selection = new EntireWorksheetSelection();
     expect(selection.size(EXAMPLE_DATA)).toBe(
-      EXAMPLE_DATA_ROWS_COUNT * EXAMPLE_DATA_COLUMNS_COUNT
+      EXAMPLE_DATA_ROWS_COUNT * EXAMPLE_DATA_COLUMNS_COUNT,
     );
   });
   test("has() returns true for any point", () => {
@@ -104,7 +104,7 @@ describe("Selection.prototype.toRange()", () => {
       name: string,
       selection: Selection,
       data: Matrix.Matrix<unknown>,
-      expected: PointRange | null
+      expected: PointRange | null,
     ]
   > = [
     ["empty", new EmptySelection(), EXAMPLE_DATA, null],
@@ -120,7 +120,7 @@ describe("Selection.prototype.toRange()", () => {
       EXAMPLE_DATA,
       new PointRange(
         { row: 1, column: 0 },
-        { row: 2, column: EXAMPLE_DATA_MAX_POINT.column }
+        { row: 2, column: EXAMPLE_DATA_MAX_POINT.column },
       ),
     ],
     [
@@ -129,7 +129,7 @@ describe("Selection.prototype.toRange()", () => {
       EXAMPLE_DATA,
       new PointRange(
         { row: 0, column: 1 },
-        { row: EXAMPLE_DATA_MAX_POINT.row, column: 2 }
+        { row: EXAMPLE_DATA_MAX_POINT.row, column: 2 },
       ),
     ],
     [
@@ -154,10 +154,10 @@ describe("Selection.prototype.normalize()", () => {
         new PointRange(Point.ORIGIN, {
           row: EXAMPLE_DATA_ROWS_COUNT,
           column: EXAMPLE_DATA_COLUMNS_COUNT,
-        })
+        }),
       ),
       new RangeSelection(
-        new PointRange(Point.ORIGIN, Matrix.maxPoint(EXAMPLE_DATA))
+        new PointRange(Point.ORIGIN, Matrix.maxPoint(EXAMPLE_DATA)),
       ),
     ],
     [
@@ -191,10 +191,10 @@ describe("RangeSelection.normalizeTo()", () => {
         new PointRange(Point.ORIGIN, {
           row: EXAMPLE_DATA_ROWS_COUNT,
           column: EXAMPLE_DATA_COLUMNS_COUNT,
-        })
+        }),
       ),
       new RangeSelection(
-        new PointRange(Point.ORIGIN, Matrix.maxPoint(EXAMPLE_DATA))
+        new PointRange(Point.ORIGIN, Matrix.maxPoint(EXAMPLE_DATA)),
       ),
     ],
   ];
@@ -245,7 +245,7 @@ describe("getMatrixRange()", () => {
       new PointRange(Point.ORIGIN, {
         row: EXAMPLE_DATA_COLUMNS_COUNT - 1,
         column: EXAMPLE_DATA_ROWS_COUNT - 1,
-      })
+      }),
     );
   });
 });

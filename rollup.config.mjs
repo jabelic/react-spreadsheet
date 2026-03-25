@@ -7,7 +7,7 @@ import pkg from "./package.json" with { type: "json" };
 
 function createExternal(dependencies) {
   return Object.keys(dependencies).flatMap(
-    (dependency) => new RegExp(`^${dependency}(\\/.+)?`)
+    (dependency) => new RegExp(`^${dependency}(\\/.+)?`),
   );
 }
 

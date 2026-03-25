@@ -88,13 +88,13 @@ describe("<Cell />", () => {
       wrapper,
     });
     const element = document.querySelector(
-      ".Spreadsheet__cell.Spreadsheet__cell--readonly"
+      ".Spreadsheet__cell.Spreadsheet__cell--readonly",
     );
     expect(element).not.toBeNull();
     expect(MOCK_DATA_VIEWER).toBeCalledTimes(1);
     expect(MOCK_DATA_VIEWER).toBeCalledWith(
       { ...EXAMPLE_DATA_VIEWER_PROPS, cell: EXAMPLE_READ_ONLY_DATA },
-      {}
+      {},
     );
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledTimes(0);
   });
@@ -103,13 +103,13 @@ describe("<Cell />", () => {
       wrapper,
     });
     const element = document.querySelector(
-      `.Spreadsheet__cell.${EXAMPLE_DATA_WITH_CLASS_NAME.className}`
+      `.Spreadsheet__cell.${EXAMPLE_DATA_WITH_CLASS_NAME.className}`,
     );
     expect(element).not.toBeNull();
     expect(MOCK_DATA_VIEWER).toBeCalledTimes(1);
     expect(MOCK_DATA_VIEWER).toBeCalledWith(
       { ...EXAMPLE_DATA_VIEWER_PROPS, cell: EXAMPLE_DATA_WITH_CLASS_NAME },
-      {}
+      {},
     );
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledTimes(0);
   });
@@ -125,7 +125,7 @@ describe("<Cell />", () => {
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledTimes(1);
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledWith(
       EXAMPLE_POINT,
-      getOffsetRect(element)
+      getOffsetRect(element),
     );
   });
   test("renders active", () => {
@@ -154,7 +154,7 @@ describe("<Cell />", () => {
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledTimes(1);
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledWith(
       EXAMPLE_POINT,
-      getOffsetRect(element)
+      getOffsetRect(element),
     );
     expect(MOCK_ACTIVATE).toBeCalledTimes(1);
     expect(MOCK_ACTIVATE).toBeCalledWith(EXAMPLE_POINT);
@@ -174,7 +174,7 @@ describe("<Cell />", () => {
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledTimes(1);
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledWith(
       EXAMPLE_POINT,
-      getOffsetRect(element)
+      getOffsetRect(element),
     );
     expect(MOCK_ACTIVATE).toBeCalledTimes(0);
     expect(MOCK_SELECT).toBeCalledTimes(1);
@@ -194,7 +194,7 @@ describe("<Cell />", () => {
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledTimes(1);
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledWith(
       EXAMPLE_POINT,
-      getOffsetRect(element)
+      getOffsetRect(element),
     );
     expect(MOCK_ACTIVATE).toBeCalledTimes(0);
     expect(MOCK_SELECT).toBeCalledTimes(1);
@@ -205,14 +205,14 @@ describe("<Cell />", () => {
       <Cell {...EXAMPLE_PROPS} data={EXAMPLE_DATA_WITH_CUSTOM_DATA_VIEWER} />,
       {
         wrapper,
-      }
+      },
     );
     const element = document.querySelector(".Spreadsheet__cell");
     expect(element).not.toBeNull();
     expect(MOCK_CUSTOM_DATA_VIEWER).toBeCalledTimes(1);
     expect(MOCK_CUSTOM_DATA_VIEWER).toBeCalledWith(
       EXAMPLE_CUSTOM_DATA_VIEWER_PROPS,
-      {}
+      {},
     );
     expect(MOCK_SET_CELL_DIMENSIONS).toBeCalledTimes(0);
   });

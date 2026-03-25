@@ -13,7 +13,7 @@
 }
 
 html[data-theme="dark"] .heroBanner {
-  background: #23272F;
+  background: #23272f;
 }
 
 .heroLogo {
@@ -47,7 +47,9 @@ html[data-theme="dark"] .heroBanner {
 
 .heroButton {
   border-radius: 9999px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .heroButton:hover {
@@ -83,10 +85,16 @@ html[data-theme="dark"] .heroButton:hover {
 html[data-theme="dark"] .heroSpreadsheet :global(.Spreadsheet),
 html[data-theme="dark"] .heroSpreadsheet :global(.Spreadsheet) table,
 html[data-theme="dark"] .heroSpreadsheet :global(.Spreadsheet) table tr,
-html[data-theme="dark"] .heroSpreadsheet :global(.Spreadsheet) table tr:nth-child(2n),
+html[data-theme="dark"]
+  .heroSpreadsheet
+  :global(.Spreadsheet)
+  table
+  tr:nth-child(2n),
 html[data-theme="dark"] .heroSpreadsheet :global(.Spreadsheet) table td,
-html[data-theme="dark"] .heroSpreadsheet :global(.Spreadsheet__active-cell--edit) {
-  background: #23272F;
+html[data-theme="dark"]
+  .heroSpreadsheet
+  :global(.Spreadsheet__active-cell--edit) {
+  background: #23272f;
 }
 
 .heroSpreadsheet :global(.Spreadsheet) table th {
@@ -95,7 +103,7 @@ html[data-theme="dark"] .heroSpreadsheet :global(.Spreadsheet__active-cell--edit
 }
 
 html[data-theme="dark"] .heroSpreadsheet :global(.Spreadsheet) table th {
-  background: #191B22;
+  background: #191b22;
 }
 
 html[data-theme="dark"] .heroSpreadsheet :global(.Spreadsheet) table,
@@ -141,11 +149,11 @@ html[data-theme="dark"] .heroSpreadsheet :global(.Spreadsheet) table td {
 }
 
 html[data-theme="dark"] .featureSection.light {
-  background: #23272F;
+  background: #23272f;
 }
 
 html[data-theme="dark"] .featureSection.dark {
-  background: #191B22;
+  background: #191b22;
 }
 
 .featureHeader {
@@ -223,7 +231,9 @@ html[data-theme="dark"] .codeTabs {
   font-family: var(--ifm-font-family-monospace);
   color: var(--ifm-color-emphasis-600);
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
   margin-bottom: -1px;
 }
 
@@ -247,7 +257,6 @@ html[data-theme="dark"] .codeTabActive {
   border-radius: 8px;
   overflow: auto;
 }
-
 
 .ratingViewer {
   display: inline-block;
@@ -288,10 +297,16 @@ html[data-theme="dark"] .codeTabActive {
 html[data-theme="dark"] .demoContainer :global(.Spreadsheet),
 html[data-theme="dark"] .demoContainer :global(.Spreadsheet) table,
 html[data-theme="dark"] .demoContainer :global(.Spreadsheet) table tr,
-html[data-theme="dark"] .demoContainer :global(.Spreadsheet) table tr:nth-child(2n),
+html[data-theme="dark"]
+  .demoContainer
+  :global(.Spreadsheet)
+  table
+  tr:nth-child(2n),
 html[data-theme="dark"] .demoContainer :global(.Spreadsheet) table td,
-html[data-theme="dark"] .demoContainer :global(.Spreadsheet__active-cell--edit) {
-  background: #23272F;
+html[data-theme="dark"]
+  .demoContainer
+  :global(.Spreadsheet__active-cell--edit) {
+  background: #23272f;
 }
 
 .demoContainer :global(.Spreadsheet) table th {
@@ -300,7 +315,7 @@ html[data-theme="dark"] .demoContainer :global(.Spreadsheet__active-cell--edit) 
 }
 
 html[data-theme="dark"] .demoContainer :global(.Spreadsheet) table th {
-  background: #191B22;
+  background: #191b22;
 }
 
 html[data-theme="dark"] .demoContainer :global(.Spreadsheet) table,

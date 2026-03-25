@@ -24,7 +24,7 @@ describe("<FloatingRect />", () => {
     render(
       <FloatingRect
         dimensions={{ left: 100, top: 100, width: 100, height: 100 }}
-      />
+      />,
     );
     const element = document.querySelector(".Spreadsheet__floating-rect");
     if (!element) {
@@ -40,24 +40,24 @@ describe("<FloatingRect />", () => {
     render(<FloatingRect hidden />);
     expect(
       document.querySelectorAll(
-        ".Spreadsheet__floating-rect.Spreadsheet__floating-rect--hidden"
-      ).length
+        ".Spreadsheet__floating-rect.Spreadsheet__floating-rect--hidden",
+      ).length,
     ).toBe(1);
   });
   test("renders dragging", () => {
     render(<FloatingRect dragging />);
     expect(
       document.querySelectorAll(
-        ".Spreadsheet__floating-rect.Spreadsheet__floating-rect--dragging"
-      ).length
+        ".Spreadsheet__floating-rect.Spreadsheet__floating-rect--dragging",
+      ).length,
     ).toBe(1);
   });
   test("renders variant", () => {
     render(<FloatingRect variant="selected" />);
     expect(
       document.querySelectorAll(
-        ".Spreadsheet__floating-rect.Spreadsheet__floating-rect--selected"
-      ).length
+        ".Spreadsheet__floating-rect.Spreadsheet__floating-rect--selected",
+      ).length,
     ).toBe(1);
   });
 });

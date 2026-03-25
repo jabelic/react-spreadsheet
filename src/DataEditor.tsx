@@ -10,7 +10,7 @@ const DataEditor: React.FC<Types.DataEditorProps> = ({ onChange, cell }) => {
     (event: React.ChangeEvent<HTMLInputElement>) => {
       onChange({ ...cell, value: event.target.value });
     },
-    [onChange, cell]
+    [onChange, cell],
   );
 
   React.useEffect(() => {

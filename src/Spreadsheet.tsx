@@ -117,7 +117,7 @@ export type Props<CellType extends Types.CellBase> = {
   onCellCommit?: (
     prevCell: null | CellType,
     nextCell: null | CellType,
-    coords: null | Point.Point
+    coords: null | Point.Point,
   ) => void;
   /** Callback called when the Spreadsheet's evaluated data changes. */
   onEvaluatedDataChange?: (data: Matrix.Matrix<CellType>) => void;
@@ -140,7 +140,7 @@ export type SpreadsheetRef = {
 
 const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
   props: Props<CellType>,
-  ref: React.ForwardedRef<SpreadsheetRef>
+  ref: React.ForwardedRef<SpreadsheetRef>,
 ): React.ReactElement => {
   const {
     className,
@@ -178,7 +178,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
 
   const reducerElements = React.useReducer(
     reducer as unknown as React.Reducer<State, Actions.Action>,
-    initialState
+    initialState,
   );
   const [state, dispatch] = reducerElements;
 
@@ -192,11 +192,11 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const useAction = <T extends (...args: any[]) => Actions.Action>(
-    action: T
+    action: T,
   ) => {
     return React.useCallback(
       (...args: Parameters<T>) => dispatch(action(...args)),
-      [action]
+      [action],
     );
   };
 
@@ -220,13 +220,13 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
         activate(point);
       },
     }),
-    []
+    [],
   );
 
   // Expose methods to parent via ref
   React.useImperativeHandle<SpreadsheetRef, SpreadsheetRef>(
     ref,
-    () => methods as SpreadsheetRef
+    () => methods as SpreadsheetRef,
   );
 
   // Track active
@@ -261,7 +261,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
   }, [state.model.data, onChange, props.data]);
 
   const prevEvaluatedDataRef = React.useRef<Matrix.Matrix<CellType>>(
-    state.model.evaluatedData
+    state.model.evaluatedData,
   );
   React.useEffect(() => {
     if (state?.model?.evaluatedData !== prevEvaluatedDataRef?.current) {
@@ -296,7 +296,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
 
   // Listen to last commit changes
   const prevLastCommitRef = React.useRef<null | Types.CellChange[]>(
-    state.lastCommit
+    state.lastCommit,
   );
   React.useEffect(() => {
     if (state.lastCommit && state.lastCommit !== prevLastCommitRef.current) {
@@ -308,7 +308,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
 
   // Update selection when props.selected changes
   const prevSelectedPropRef = React.useRef<Selection | undefined>(
-    props.selected
+    props.selected,
   );
   React.useEffect(() => {
     if (
@@ -323,7 +323,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
 
   // Update data when props.data changes
   const prevDataPropRef = React.useRef<Matrix.Matrix<CellType> | undefined>(
-    props.data
+    props.data,
   );
   React.useEffect(() => {
     if (props.data !== prevDataPropRef.current) {
@@ -356,7 +356,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
         writeTextToClipboard(event, csv);
       }
     },
-    [state]
+    [state],
   );
 
   const handleCut = React.useCallback(
@@ -368,7 +368,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
         cut();
       }
     },
-    [mode, writeDataToClipboard, cut]
+    [mode, writeDataToClipboard, cut],
   );
 
   const handleCopy = React.useCallback(
@@ -380,7 +380,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
         copy();
       }
     },
-    [mode, writeDataToClipboard, copy]
+    [mode, writeDataToClipboard, copy],
   );
 
   const handlePaste = React.useCallback(
@@ -394,7 +394,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
         }
       }
     },
-    [mode, paste]
+    [mode, paste],
   );
 
   const handleKeyDown = React.useCallback(
@@ -412,7 +412,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
         onKeyDownAction(event);
       }
     },
-    [state, onKeyDown, onKeyDownAction]
+    [state, onKeyDown, onKeyDownAction],
   );
 
   const handleMouseUp = React.useCallback(() => {
@@ -427,7 +427,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
         document.addEventListener("mouseup", handleMouseUp);
       }
     },
-    [state, onDragStart, handleMouseUp]
+    [state, onDragStart, handleMouseUp],
   );
 
   const handleBlur = React.useCallback(
@@ -440,7 +440,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
         blur();
       }
     },
-    [blur]
+    [blur],
   );
 
   const Cell = React.useMemo(() => {
@@ -451,18 +451,18 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
   const CornerIndicator = React.useMemo(
     () =>
       enhanceCornerIndicator(props.CornerIndicator || DefaultCornerIndicator),
-    [props.CornerIndicator]
+    [props.CornerIndicator],
   );
 
   const RowIndicator = React.useMemo(
     () => enhanceRowIndicator(props.RowIndicator || DefaultRowIndicator),
-    [props.RowIndicator]
+    [props.RowIndicator],
   );
 
   const ColumnIndicator = React.useMemo(
     () =>
       enhanceColumnIndicator(props.ColumnIndicator || DefaultColumnIndicator),
-    [props.ColumnIndicator]
+    [props.ColumnIndicator],
   );
 
   React.useEffect(() => {
@@ -496,7 +496,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
                 />
               ) : (
                 <ColumnIndicator key={columnNumber} column={columnNumber} />
-              )
+              ),
             )}
         </HeaderRow>
         {range(size.rows).map((rowNumber) => (
@@ -539,7 +539,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
       RowIndicator,
       Cell,
       DataViewer,
-    ]
+    ],
   );
 
   const activeCellNode = React.useMemo(
@@ -549,7 +549,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
         DataEditor={DataEditor}
       />
     ),
-    [DataEditor]
+    [DataEditor],
   );
 
   const rootNode = React.useMemo(
@@ -579,7 +579,7 @@ const Spreadsheet = <SpreadsheetRef, CellType extends Types.CellBase>(
       handleBlur,
       tableNode,
       activeCellNode,
-    ]
+    ],
   );
 
   return (

@@ -8,7 +8,7 @@ const Copied: React.FC = () => {
   const dimensions = useSelector(
     (state) =>
       range &&
-      getRangeDimensions(state.rowDimensions, state.columnDimensions, range)
+      getRangeDimensions(state.rowDimensions, state.columnDimensions, range),
   );
   const hidden = range === null;
 

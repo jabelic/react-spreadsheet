@@ -12,12 +12,12 @@ const Selected: React.FC = () => {
         state.rowDimensions,
         state.columnDimensions,
         state.model.data,
-        state.selected
-      )
+        state.selected,
+      ),
   );
   const dragging = useSelector((state) => state.dragging);
   const hidden = useSelector(
-    (state) => state.selected.size(state.model.data) < 2
+    (state) => state.selected.size(state.model.data) < 2,
   );
   return (
     <FloatingRect

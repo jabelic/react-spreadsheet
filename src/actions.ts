@@ -57,7 +57,7 @@ export type SetCreateFormulaParserAction = BaseAction<
 };
 
 export function setCreateFormulaParser(
-  createFormulaParser: CreateFormulaParser
+  createFormulaParser: CreateFormulaParser,
 ): SetCreateFormulaParserAction {
   return {
     type: SET_CREATE_FORMULA_PARSER,
@@ -74,7 +74,7 @@ export type SelectEntireRowAction = BaseAction<typeof SELECT_ENTIRE_ROW> & {
 
 export function selectEntireRow(
   row: number,
-  extend: boolean
+  extend: boolean,
 ): SelectEntireRowAction {
   return {
     type: SELECT_ENTIRE_ROW,
@@ -93,7 +93,7 @@ export type SelectEntireColumnAction = BaseAction<
 
 export function selectEntireColumn(
   column: number,
-  extend: boolean
+  extend: boolean,
 ): SelectEntireColumnAction {
   return {
     type: SELECT_ENTIRE_COLUMN,
@@ -168,7 +168,7 @@ export type SetCellDimensionsAction = BaseAction<typeof SET_CELL_DIMENSIONS> & {
 
 export function setCellDimensions(
   point: Point,
-  dimensions: Dimensions
+  dimensions: Dimensions,
 ): SetCellDimensionsAction {
   return {
     type: SET_CELL_DIMENSIONS,

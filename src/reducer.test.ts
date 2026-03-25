@@ -31,7 +31,7 @@ const EXAMPLE_DATA_ROWS_COUNT = 4;
 const EXAMPLE_DATA_COLUMNS_COUNT = 4;
 const EXAMPLE_DATA = createEmptyMatrix<Types.CellBase>(
   EXAMPLE_DATA_ROWS_COUNT,
-  EXAMPLE_DATA_COLUMNS_COUNT
+  EXAMPLE_DATA_COLUMNS_COUNT,
 );
 const EXAMPLE_DATA_MAX_POINT = Matrix.maxPoint(EXAMPLE_DATA);
 const EXAMPLE_ROW = 2;
@@ -51,7 +51,7 @@ describe("reducer", () => {
       name: string,
       state: Types.StoreState,
       action: Actions.Action,
-      expected: Types.StoreState
+      expected: Types.StoreState,
     ]
   > = [
     [
@@ -68,7 +68,7 @@ describe("reducer", () => {
         ...INITIAL_STATE,
         active: Point.ORIGIN,
         selected: new RangeSelection(
-          new PointRange(Point.ORIGIN, EXAMPLE_POINT)
+          new PointRange(Point.ORIGIN, EXAMPLE_POINT),
         ),
       },
     ],
@@ -137,7 +137,7 @@ describe("reducer", () => {
         active: Point.ORIGIN,
         selected: new EntireColumnsSelection(
           Point.ORIGIN.column,
-          Point.ORIGIN.column
+          Point.ORIGIN.column,
         ),
       },
       Actions.selectEntireColumn(EXAMPLE_COLUMN, true),
@@ -146,7 +146,7 @@ describe("reducer", () => {
         active: Point.ORIGIN,
         selected: new EntireColumnsSelection(
           Point.ORIGIN.column,
-          EXAMPLE_COLUMN
+          EXAMPLE_COLUMN,
         ),
       },
     ],
@@ -158,7 +158,7 @@ describe("reducer", () => {
         ...INITIAL_STATE,
         active: Point.ORIGIN,
         selected: new RangeSelection(
-          new PointRange(Point.ORIGIN, Point.ORIGIN)
+          new PointRange(Point.ORIGIN, Point.ORIGIN),
         ),
       },
     ],
@@ -170,7 +170,7 @@ describe("reducer", () => {
         ...INITIAL_STATE,
         model: new Model(
           createFormulaParser,
-          Matrix.set(Point.ORIGIN, EXAMPLE_CELL, INITIAL_STATE.model.data)
+          Matrix.set(Point.ORIGIN, EXAMPLE_CELL, INITIAL_STATE.model.data),
         ),
         lastChanged: Point.ORIGIN,
       },
@@ -203,7 +203,7 @@ describe("reducer", () => {
         ...INITIAL_STATE,
         active: Point.ORIGIN,
         selected: new RangeSelection(
-          new PointRange(Point.ORIGIN, Point.ORIGIN)
+          new PointRange(Point.ORIGIN, Point.ORIGIN),
         ),
       },
       Actions.blur(),
@@ -248,7 +248,7 @@ describe("hasKeyDownHandler", () => {
   ] as const;
   test.each(cases)("%s", (name, state, key, expected) => {
     expect(hasKeyDownHandler(state, { key } as React.KeyboardEvent)).toBe(
-      expected
+      expected,
     );
   });
 });
@@ -286,7 +286,7 @@ describe("modifyEdge()", () => {
       active: Point.Point,
       data: Matrix.Matrix<unknown>,
       direction: Direction,
-      expected: Selection
+      expected: Selection,
     ]
   > = [
     [
@@ -335,13 +335,13 @@ describe("modifyRangeSelectionEdge()", () => {
       active: Point.Point,
       data: Matrix.Matrix<unknown>,
       direction: Direction,
-      expected: RangeSelection
+      expected: RangeSelection,
     ]
   > = [
     [
       "modify left",
       new RangeSelection(
-        new PointRange({ row: 0, column: 1 }, { row: 0, column: 1 })
+        new PointRange({ row: 0, column: 1 }, { row: 0, column: 1 }),
       ),
       { row: 0, column: 1 },
       EXAMPLE_DATA,
@@ -375,13 +375,13 @@ describe("modifyRangeSelectionEdge()", () => {
     [
       "modify right, blocked",
       new RangeSelection(
-        new PointRange(EXAMPLE_DATA_MAX_POINT, EXAMPLE_DATA_MAX_POINT)
+        new PointRange(EXAMPLE_DATA_MAX_POINT, EXAMPLE_DATA_MAX_POINT),
       ),
       EXAMPLE_DATA_MAX_POINT,
       EXAMPLE_DATA,
       Direction.Right,
       new RangeSelection(
-        new PointRange(EXAMPLE_DATA_MAX_POINT, EXAMPLE_DATA_MAX_POINT)
+        new PointRange(EXAMPLE_DATA_MAX_POINT, EXAMPLE_DATA_MAX_POINT),
       ),
     ],
     [
@@ -391,13 +391,13 @@ describe("modifyRangeSelectionEdge()", () => {
       EXAMPLE_DATA,
       Direction.Right,
       new RangeSelection(
-        new PointRange({ row: 0, column: 1 }, { row: 0, column: 1 })
+        new PointRange({ row: 0, column: 1 }, { row: 0, column: 1 }),
       ),
     ],
     [
       "modify top",
       new RangeSelection(
-        new PointRange({ row: 1, column: 0 }, { row: 1, column: 0 })
+        new PointRange({ row: 1, column: 0 }, { row: 1, column: 0 }),
       ),
       { row: 1, column: 0 },
       EXAMPLE_DATA,
@@ -431,13 +431,13 @@ describe("modifyRangeSelectionEdge()", () => {
     [
       "modify bottom, blocked",
       new RangeSelection(
-        new PointRange(EXAMPLE_DATA_MAX_POINT, EXAMPLE_DATA_MAX_POINT)
+        new PointRange(EXAMPLE_DATA_MAX_POINT, EXAMPLE_DATA_MAX_POINT),
       ),
       EXAMPLE_DATA_MAX_POINT,
       EXAMPLE_DATA,
       Direction.Bottom,
       new RangeSelection(
-        new PointRange(EXAMPLE_DATA_MAX_POINT, EXAMPLE_DATA_MAX_POINT)
+        new PointRange(EXAMPLE_DATA_MAX_POINT, EXAMPLE_DATA_MAX_POINT),
       ),
     ],
     [
@@ -447,13 +447,13 @@ describe("modifyRangeSelectionEdge()", () => {
       EXAMPLE_DATA,
       Direction.Bottom,
       new RangeSelection(
-        new PointRange({ row: 1, column: 0 }, { row: 1, column: 0 })
+        new PointRange({ row: 1, column: 0 }, { row: 1, column: 0 }),
       ),
     ],
   ];
   test.each(cases)("%s", (name, selection, active, data, edge, expected) => {
     expect(modifyRangeSelectionEdge(selection, active, data, edge)).toEqual(
-      expected
+      expected,
     );
   });
 });
@@ -466,7 +466,7 @@ describe("modifyEntireRowsSelection()", () => {
       active: Point.Point,
       data: Matrix.Matrix<unknown>,
       direction: Direction,
-      expected: EntireRowsSelection
+      expected: EntireRowsSelection,
     ]
   > = [
     [
@@ -521,14 +521,14 @@ describe("modifyEntireRowsSelection()", () => {
       "modify bottom, blocked",
       new EntireRowsSelection(
         EXAMPLE_DATA_MAX_POINT.row,
-        EXAMPLE_DATA_MAX_POINT.row
+        EXAMPLE_DATA_MAX_POINT.row,
       ),
       EXAMPLE_DATA_MAX_POINT,
       EXAMPLE_DATA,
       Direction.Bottom,
       new EntireRowsSelection(
         EXAMPLE_DATA_MAX_POINT.row,
-        EXAMPLE_DATA_MAX_POINT.row
+        EXAMPLE_DATA_MAX_POINT.row,
       ),
     ],
     [
@@ -542,7 +542,7 @@ describe("modifyEntireRowsSelection()", () => {
   ];
   test.each(cases)("%s", (name, selection, active, data, edge, expected) => {
     expect(modifyEntireRowsSelection(selection, active, data, edge)).toEqual(
-      expected
+      expected,
     );
   });
 });
@@ -555,7 +555,7 @@ describe("modifyEntireColumnsSelection()", () => {
       active: Point.Point,
       data: Matrix.Matrix<unknown>,
       direction: Direction,
-      expected: EntireColumnsSelection
+      expected: EntireColumnsSelection,
     ]
   > = [
     [
@@ -610,14 +610,14 @@ describe("modifyEntireColumnsSelection()", () => {
       "modify right, blocked",
       new EntireColumnsSelection(
         EXAMPLE_DATA_MAX_POINT.row,
-        EXAMPLE_DATA_MAX_POINT.row
+        EXAMPLE_DATA_MAX_POINT.row,
       ),
       EXAMPLE_DATA_MAX_POINT,
       EXAMPLE_DATA,
       Direction.Right,
       new EntireColumnsSelection(
         EXAMPLE_DATA_MAX_POINT.row,
-        EXAMPLE_DATA_MAX_POINT.row
+        EXAMPLE_DATA_MAX_POINT.row,
       ),
     ],
     [
@@ -631,7 +631,7 @@ describe("modifyEntireColumnsSelection()", () => {
   ];
   test.each(cases)("%s", (name, selection, active, data, edge, expected) => {
     expect(modifyEntireColumnsSelection(selection, active, data, edge)).toEqual(
-      expected
+      expected,
     );
   });
 });

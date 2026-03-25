@@ -30,7 +30,7 @@ export function get<T>(point: Point.Point, matrix: Matrix<T>): T | undefined {
 export function slice<T>(
   startPoint: Point.Point,
   endPoint: Point.Point,
-  matrix: Matrix<T>
+  matrix: Matrix<T>,
 ): Matrix<T> {
   const sliced: Matrix<T> = [];
   const columns = endPoint.column - startPoint.column;
@@ -40,7 +40,7 @@ export function slice<T>(
     for (let column = startPoint.column; column <= endPoint.column; column++) {
       sliced[slicedRow][column - startPoint.column] = get(
         { row, column },
-        matrix
+        matrix,
       );
     }
   }
@@ -51,7 +51,7 @@ export function slice<T>(
 export function set<T>(
   point: Point.Point,
   value: T,
-  matrix: Matrix<T>
+  matrix: Matrix<T>,
 ): Matrix<T> {
   const nextMatrix = [...matrix];
 
@@ -74,7 +74,7 @@ export function set<T>(
 export function mutableSet<T>(
   point: Point.Point,
   value: T,
-  matrix: Matrix<T>
+  matrix: Matrix<T>,
 ): void {
   let firstRow = matrix[0];
   if (!firstRow) {
@@ -109,7 +109,7 @@ export function unset<T>(point: Point.Point, matrix: Matrix<T>): Matrix<T> {
 /** Creates an array of values by running each element in collection thru iteratee. */
 export function map<T, T2>(
   func: (value: T | undefined, point: Point.Point) => T2,
-  matrix: Matrix<T>
+  matrix: Matrix<T>,
 ): Matrix<T2> {
   const newMatrix: Matrix<T2> = [];
   for (const [point, value] of entries(matrix)) {
@@ -120,7 +120,7 @@ export function map<T, T2>(
 
 /** Create an iterator over the cells in the matrix */
 export function* entries<T>(
-  matrix: Matrix<T>
+  matrix: Matrix<T>,
 ): IterableIterator<[Point.Point, T | undefined]> {
   for (const [row, values] of matrix.entries()) {
     for (const [column, value] of values.entries()) {
@@ -137,7 +137,7 @@ export function* entries<T>(
 export function join(
   matrix: Matrix<unknown>,
   horizontalSeparator = "\t",
-  verticalSeparator = "\n"
+  verticalSeparator = "\n",
 ): string {
   let joined = "";
   const { rows, columns } = getSize(matrix);
@@ -165,7 +165,7 @@ export function split<T>(
   csv: string,
   transform: (value: string) => T,
   horizontalSeparator = "\t",
-  verticalSeparator: string | RegExp = /\r\n|\n|\r/
+  verticalSeparator: string | RegExp = /\r\n|\n|\r/,
 ): Matrix<T> {
   // Temporarily replace line breaks inside quotes
   const replaced = csv.replace(/"([^"]*?)"/g, (match, p1) => {
@@ -178,7 +178,7 @@ export function split<T>(
         // Restore original line breaks in each line
         return line.replace(/\\n/g, "\n");
       })
-      .map(transform)
+      .map(transform),
   );
 }
 
@@ -284,7 +284,7 @@ export function pad<T>(matrix: Matrix<T>, size: Size): Matrix<T> {
 export function toArray<T>(matrix: Matrix<T>): T[];
 export function toArray<T1, T2>(
   matrix: Matrix<T1>,
-  transform: (cell: T1 | undefined, coords: Point.Point) => T2
+  transform: (cell: T1 | undefined, coords: Point.Point) => T2,
 ): T2[];
 
 /**
@@ -298,7 +298,7 @@ export function toArray<T1, T2>(
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 export function toArray<T1, T2>(
   matrix: Matrix<T1>,
-  transform?: (cell: T1 | undefined, coords: Point.Point) => T2
+  transform?: (cell: T1 | undefined, coords: Point.Point) => T2,
 ) {
   const array = [];
   for (let row = 0; row < matrix.length; row++) {

@@ -21,7 +21,7 @@ export const RangeEdit: DataEditorComponent<Cell> = ({ cell, onChange }) => {
     (event: React.ChangeEvent<HTMLInputElement>) => {
       onChange({ ...cell, value: Number(event.target.value) });
     },
-    [cell, onChange]
+    [cell, onChange],
   );
 
   const value = cell?.value || 0;

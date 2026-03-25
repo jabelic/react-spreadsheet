@@ -40,7 +40,7 @@ describe("<RowIndicator />", () => {
     render(<RowIndicator {...EXAMPLE_PROPS} />, { wrapper });
     expect(document.querySelectorAll("th.Spreadsheet__header").length).toBe(1);
     const indicator = document.querySelector(
-      "th.Spreadsheet__header"
+      "th.Spreadsheet__header",
     ) as HTMLTableCellElement;
     indicator.click();
     expect(EXAMPLE_PROPS.onSelect).toBeCalledTimes(1);

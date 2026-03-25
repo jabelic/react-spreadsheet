@@ -32,7 +32,7 @@ export default DataViewer;
 
 function getValue(
   cell: Types.CellBase | undefined,
-  evaluatedCell: Types.CellBase | undefined
+  evaluatedCell: Types.CellBase | undefined,
 ) {
   const baseValue = evaluatedCell?.value ?? cell?.value;
   if (baseValue && typeof baseValue === "object") {

@@ -15,7 +15,7 @@ const ColumnIndicator: Types.ColumnIndicatorComponent = ({
     (event: React.MouseEvent) => {
       onSelect(column, event.shiftKey);
     },
-    [onSelect, column]
+    [onSelect, column],
   );
   return (
     <th
@@ -33,17 +33,17 @@ const ColumnIndicator: Types.ColumnIndicatorComponent = ({
 export default ColumnIndicator;
 
 export const enhance = (
-  ColumnIndicatorComponent: Types.ColumnIndicatorComponent
+  ColumnIndicatorComponent: Types.ColumnIndicatorComponent,
 ): React.FC<Omit<Types.ColumnIndicatorProps, "selected" | "onSelect">> => {
   return function ColumnIndicatorWrapper(props) {
     const dispatch = useDispatch();
     const selectEntireColumn = React.useCallback(
       (column: number, extend: boolean) =>
         dispatch(Actions.selectEntireColumn(column, extend)),
-      [dispatch]
+      [dispatch],
     );
     const selected = useSelector((state) =>
-      state.selected.hasEntireColumn(props.column)
+      state.selected.hasEntireColumn(props.column),
     );
     return (
       <ColumnIndicatorComponent

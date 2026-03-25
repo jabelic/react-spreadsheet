@@ -13,12 +13,12 @@ describe("<Copied />", () => {
     render(
       <context.Provider value={[INITIAL_STATE, jest.fn()]}>
         <Copied />
-      </context.Provider>
+      </context.Provider>,
     );
   });
   expect(
     document.querySelector(
-      ".Spreadsheet__floating-rect.Spreadsheet__floating-rect--copied"
-    )
+      ".Spreadsheet__floating-rect.Spreadsheet__floating-rect--copied",
+    ),
   );
 });

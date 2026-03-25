@@ -60,8 +60,8 @@ describe("PointGraph.prototype.set", () => {
         PointSet.from([
           { row: 0, column: 1 },
           { row: 0, column: 2 },
-        ])
-      )
+        ]),
+      ),
     ).toEqual(
       PointGraph.from([
         [
@@ -71,7 +71,7 @@ describe("PointGraph.prototype.set", () => {
             { row: 0, column: 2 },
           ]),
         ],
-      ])
+      ]),
     );
   });
   test("remove single edge", () => {
@@ -86,11 +86,11 @@ describe("PointGraph.prototype.set", () => {
       [{ row: 0, column: 0 }, PointSet.from([{ row: 0, column: 1 }])],
     ]);
     expect(
-      graph.set({ row: 0, column: 0 }, PointSet.from([{ row: 0, column: 2 }]))
+      graph.set({ row: 0, column: 0 }, PointSet.from([{ row: 0, column: 2 }])),
     ).toEqual(
       PointGraph.from([
         [{ row: 0, column: 0 }, PointSet.from([{ row: 0, column: 2 }])],
-      ])
+      ]),
     );
   });
   test("add and remove multiple edges", () => {
@@ -99,7 +99,7 @@ describe("PointGraph.prototype.set", () => {
       PointSet.from([
         { row: 0, column: 1 },
         { row: 0, column: 2 },
-      ])
+      ]),
     );
 
     const expected1 = PointGraph.from([
@@ -116,7 +116,7 @@ describe("PointGraph.prototype.set", () => {
 
     const graph2 = graph1.set(
       { row: 0, column: 1 },
-      PointSet.from([{ row: 0, column: 2 }])
+      PointSet.from([{ row: 0, column: 2 }]),
     );
 
     const expected2 = PointGraph.from([
@@ -143,7 +143,7 @@ describe("PointGraph.prototype.set", () => {
       [{ row: 0, column: 0 }, PointSet.from([{ row: 0, column: 1 }])],
     ]);
     expect(
-      graph.set({ row: 0, column: 0 }, PointSet.from([{ row: 0, column: 1 }]))
+      graph.set({ row: 0, column: 0 }, PointSet.from([{ row: 0, column: 1 }])),
     ).toEqual(graph);
   });
 });
@@ -154,7 +154,7 @@ describe("PointGraph.prototype.getBackwards", () => {
       [{ row: 0, column: 0 }, PointSet.from([{ row: 0, column: 1 }])],
     ]);
     expect(graph.getBackwards({ row: 0, column: 1 })).toEqual(
-      PointSet.from([{ row: 0, column: 0 }])
+      PointSet.from([{ row: 0, column: 0 }]),
     );
   });
   test("get backwards from non-existent point", () => {
@@ -162,7 +162,7 @@ describe("PointGraph.prototype.getBackwards", () => {
       [{ row: 0, column: 0 }, PointSet.from([{ row: 0, column: 1 }])],
     ]);
     expect(graph.getBackwards({ row: 0, column: 2 })).toEqual(
-      PointSet.from([])
+      PointSet.from([]),
     );
   });
   test("get backwards from point with no incoming edges", () => {
@@ -170,7 +170,7 @@ describe("PointGraph.prototype.getBackwards", () => {
       [{ row: 0, column: 0 }, PointSet.from([{ row: 0, column: 1 }])],
     ]);
     expect(graph.getBackwards({ row: 0, column: 0 })).toEqual(
-      PointSet.from([])
+      PointSet.from([]),
     );
   });
   test("get backwards from point with multiple incoming edges", () => {
@@ -194,7 +194,7 @@ describe("PointGraph.prototype.getBackwards", () => {
       PointSet.from([
         { row: 0, column: 0 },
         { row: 1, column: 0 },
-      ])
+      ]),
     );
   });
 });

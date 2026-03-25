@@ -29,7 +29,7 @@ export function extractFormula(value: string): string {
 
 export function createFormulaParser(
   data: Matrix.Matrix<CellBase>,
-  config?: Omit<FormulaParserConfig, "onCell" | "onRange">
+  config?: Omit<FormulaParserConfig, "onCell" | "onRange">,
 ): FormulaParser {
   return new FormulaParser({
     ...config,
@@ -70,7 +70,7 @@ const depParser = new DepParser();
 export function getReferences(
   formula: string,
   point: Point,
-  data: Matrix.Matrix<CellBase>
+  data: Matrix.Matrix<CellBase>,
 ): PointSet {
   const { rows, columns } = Matrix.getSize(data);
   try {
@@ -97,7 +97,7 @@ export function getReferences(
           return Array.from(range);
         }
         return { row: reference.row - 1, column: reference.col - 1 };
-      })
+      }),
     );
 
     return references;
@@ -113,7 +113,7 @@ export function getReferences(
 export function evaluate(
   formula: string,
   point: Point,
-  formulaParser: FormulaParser
+  formulaParser: FormulaParser,
 ): Value {
   try {
     const position = convertPointToCellRef(point);

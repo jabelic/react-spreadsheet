@@ -19,13 +19,13 @@ const ActiveCell: React.FC<Props> = (props) => {
   const setCellData = React.useCallback(
     (active: Point.Point, data: Types.CellBase) =>
       dispatch(Actions.setCellData(active, data)),
-    [dispatch]
+    [dispatch],
   );
   const edit = React.useCallback(() => dispatch(Actions.edit()), [dispatch]);
   const commit = React.useCallback(
     (changes: Types.CommitChanges<Types.CellBase>) =>
       dispatch(Actions.commit(changes)),
-    [dispatch]
+    [dispatch],
   );
   const view = React.useCallback(() => {
     dispatch(Actions.view());
@@ -33,16 +33,16 @@ const ActiveCell: React.FC<Props> = (props) => {
   const active = useSelector((state) => state.active);
   const mode = useSelector((state) => state.mode);
   const cell = useSelector((state) =>
-    state.active ? Matrix.get(state.active, state.model.data) : undefined
+    state.active ? Matrix.get(state.active, state.model.data) : undefined,
   );
   const dimensions = useSelector((state) =>
     active
       ? getCellDimensions(active, state.rowDimensions, state.columnDimensions)
-      : undefined
+      : undefined,
   );
   const hidden = React.useMemo(
     () => !active || !dimensions,
-    [active, dimensions]
+    [active, dimensions],
   );
 
   const initialCellRef = React.useRef<Types.CellBase | undefined>(undefined);
@@ -56,7 +56,7 @@ const ActiveCell: React.FC<Props> = (props) => {
       }
       setCellData(active, cell);
     },
-    [setCellData, active]
+    [setCellData, active],
   );
 
   React.useEffect(() => {
@@ -110,7 +110,7 @@ const ActiveCell: React.FC<Props> = (props) => {
       ref={rootRef}
       className={classnames(
         "Spreadsheet__active-cell",
-        `Spreadsheet__active-cell--${mode}`
+        `Spreadsheet__active-cell--${mode}`,
       )}
       style={dimensions}
       onClick={mode === "view" && !readOnly ? edit : undefined}

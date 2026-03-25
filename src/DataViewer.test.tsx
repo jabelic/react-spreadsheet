@@ -43,7 +43,7 @@ describe("<DataViewer />", () => {
       const element = document.querySelector(expectedSelector);
       expect(element).not.toBeNull();
       expect(element?.textContent).toBe(expectedTextContent);
-    }
+    },
   );
 });
 

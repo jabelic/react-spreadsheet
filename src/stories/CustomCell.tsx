@@ -33,7 +33,7 @@ const CustomCell: CellComponent = ({
         width: WIDTH,
         left: WIDTH * (column + 1),
         top: HEIGHT * (row + 1),
-      }
+      },
     );
   }, [setCellDimensions, column, row]);
 
@@ -54,7 +54,7 @@ const CustomCell: CellComponent = ({
         activate({ row, column });
       }
     },
-    [select, activate, column, mode, row]
+    [select, activate, column, mode, row],
   );
 
   const handleMouseOver = React.useCallback(() => {
@@ -73,7 +73,7 @@ const CustomCell: CellComponent = ({
       className={classnames(
         "Spreadsheet__cell",
         data && data.readOnly && "Spreadsheet__cell--readonly",
-        data && data.className
+        data && data.className,
       )}
       style={{
         borderColor: active ? "black" : "none",

@@ -37,7 +37,7 @@ describe("Matrix.getSize()", () => {
       Matrix.getSize([
         [1, 2, 3, 4],
         [1, 2, 3],
-      ])
+      ]),
     ).toEqual({
       rows: 2,
       columns: 4,
@@ -46,7 +46,7 @@ describe("Matrix.getSize()", () => {
       Matrix.getSize([
         [1, 2, 3],
         [1, 2, 3, 4],
-      ])
+      ]),
     ).toEqual({
       rows: 2,
       columns: 3,
@@ -77,7 +77,7 @@ describe("Matrix.set()", () => {
     const nextMatrix = Matrix.set(
       EXISTING_POINT,
       EXAMPLE_VALUE,
-      EXAMPLE_MATRIX
+      EXAMPLE_MATRIX,
     );
     expect(Matrix.get(EXISTING_POINT, nextMatrix)).toBe(EXAMPLE_VALUE);
   });
@@ -85,7 +85,7 @@ describe("Matrix.set()", () => {
     const nextMatrix = Matrix.set(
       NON_EXISTING_POINT,
       EXAMPLE_VALUE,
-      EXAMPLE_MATRIX
+      EXAMPLE_MATRIX,
     );
     expect(Matrix.get(NON_EXISTING_POINT, nextMatrix)).toBe(EXAMPLE_VALUE);
     expect(Matrix.getSize(nextMatrix)).toEqual({ columns: 4, rows: 4 });
@@ -122,7 +122,7 @@ describe("Matrix.unset()", () => {
   });
   test("Returns same matrix if nothing changed", () => {
     expect(Matrix.unset(NON_EXISTING_POINT, EXAMPLE_MATRIX)).toBe(
-      EXAMPLE_MATRIX
+      EXAMPLE_MATRIX,
     );
   });
 });
@@ -138,14 +138,14 @@ describe("Matrix.slice()", () => {
 
   test("Creates a slice of matrix from startPoint up to, but not including, endPoint", () => {
     expect(
-      Matrix.slice({ row: 1, column: 2 }, { row: 3, column: 3 }, matrix)
+      Matrix.slice({ row: 1, column: 2 }, { row: 3, column: 3 }, matrix),
     ).toEqual([
       [13, 14],
       [23, 24],
       [33, 34],
     ]);
     expect(
-      Matrix.slice({ row: 2, column: 2 }, { row: 4, column: 3 }, matrix)
+      Matrix.slice({ row: 2, column: 2 }, { row: 4, column: 3 }, matrix),
     ).toEqual([
       [23, 24],
       [33, 34],
@@ -205,7 +205,7 @@ describe("Matrix.pad()", () => {
   });
   test("Does nothing if matrix is large enough.", () => {
     expect(Matrix.pad(EXAMPLE_MATRIX, { rows: 3, columns: 2 })).toBe(
-      EXAMPLE_MATRIX
+      EXAMPLE_MATRIX,
     );
   });
 });
@@ -224,7 +224,7 @@ describe("Matrix.toArray()", () => {
       Matrix.toArray([
         [1, 2, 3],
         [4, 5, 6],
-      ])
+      ]),
     ).toEqual([1, 2, 3, 4, 5, 6]);
   });
   test("Flattens vertical matrix values to an array", () => {
@@ -233,7 +233,7 @@ describe("Matrix.toArray()", () => {
         [1, 2],
         [3, 4],
         [5, 6],
-      ])
+      ]),
     ).toEqual([1, 2, 3, 4, 5, 6]);
   });
   test("Flattens column matrix values to an array", () => {
@@ -245,7 +245,7 @@ describe("Matrix.toArray()", () => {
   test("Transforms matrix values and collects them to an array", () => {
     const transform = (value: number | undefined) => value && value * 2;
     expect(
-      Matrix.toArray<number, number | undefined>(EXAMPLE_MATRIX, transform)
+      Matrix.toArray<number, number | undefined>(EXAMPLE_MATRIX, transform),
     ).toEqual(flattedMatrix.map(transform));
   });
 });

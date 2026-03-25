@@ -29,7 +29,7 @@ describe("<Row />", () => {
       </Row>,
       {
         wrapper,
-      }
+      },
     );
     const cell = document.querySelector("tr td");
     expect(cell).not.toBeNull();

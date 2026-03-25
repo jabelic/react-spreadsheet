@@ -167,7 +167,7 @@ export class EntireRowsSelection extends EntireAxisSelection {
     const max = Matrix.maxPoint(data);
     return new PointRange(
       { row: this.start, column: 0 },
-      { row: this.end, column: max.column }
+      { row: this.end, column: max.column },
     );
   }
 
@@ -175,7 +175,7 @@ export class EntireRowsSelection extends EntireAxisSelection {
     const count = Matrix.getRowsCount(data);
     const nextSelection = new EntireRowsSelection(
       Math.max(this.start, 0),
-      Math.min(this.end, count - 1)
+      Math.min(this.end, count - 1),
     );
     // @ts-expect-error
     return nextSelection;
@@ -205,7 +205,7 @@ export class EntireColumnsSelection extends EntireAxisSelection {
     const max = Matrix.maxPoint(data);
     return new PointRange(
       { row: 0, column: this.start },
-      { row: max.row, column: this.end }
+      { row: max.row, column: this.end },
     );
   }
 
@@ -213,7 +213,7 @@ export class EntireColumnsSelection extends EntireAxisSelection {
     const count = Matrix.getColumnsCount(data);
     const nextSelection = new EntireColumnsSelection(
       Math.max(this.start, 0),
-      Math.min(this.end, count - 1)
+      Math.min(this.end, count - 1),
     );
     // @ts-expect-error
     return nextSelection;

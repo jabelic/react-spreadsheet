@@ -44,7 +44,7 @@ export class PointGraph {
 
   getBackwardsRecursive(
     node: Point,
-    visited: PointSet = PointSet.from([])
+    visited: PointSet = PointSet.from([]),
   ): PointSet {
     let result = this.getBackwards(node);
     let newVisited = visited;

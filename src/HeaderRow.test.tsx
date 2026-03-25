@@ -29,7 +29,7 @@ describe("<HeaderRow />", () => {
       </HeaderRow>,
       {
         wrapper,
-      }
+      },
     );
     const cell = document.querySelector("tr th");
     expect(cell).not.toBeNull();

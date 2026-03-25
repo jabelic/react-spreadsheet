@@ -16,7 +16,7 @@ const OPTIONS = [
 export const SelectView: DataViewerComponent<Cell> = ({ cell }) => {
   const option = React.useMemo(
     () => cell && OPTIONS.find((option) => option.value === cell.value),
-    [cell]
+    [cell],
   );
   return <Select value={option} options={OPTIONS} isDisabled />;
 };
@@ -31,11 +31,11 @@ export const SelectEdit: DataEditorComponent<Cell> = ({
     (selection: any) => {
       onChange({ ...cell, value: selection ? selection.value : null });
     },
-    [cell, onChange]
+    [cell, onChange],
   );
   const option = React.useMemo(
     () => cell && OPTIONS.find((option) => option.value === cell.value),
-    [cell]
+    [cell],
   );
   return (
     <Select

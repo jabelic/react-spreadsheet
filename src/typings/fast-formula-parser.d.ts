@@ -48,7 +48,7 @@ declare module "fast-formula-parser" {
     parse(
       inputText: string,
       position: CellRef,
-      allowReturnArray: boolean = false
+      allowReturnArray: boolean = false,
     ): Value | FormulaError;
   }
 

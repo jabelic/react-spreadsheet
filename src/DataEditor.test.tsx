@@ -41,7 +41,7 @@ describe("<DataEditor />", () => {
   test("renders correctly with null value", () => {
     render(<DataEditor {...EXAMPLE_PROPS} cell={{ value: null }} />);
     const input = document.querySelector<HTMLInputElement>(
-      ".Spreadsheet__data-editor input"
+      ".Spreadsheet__data-editor input",
     );
     expect(input).not.toBeNull();
     expect(input?.value).toBe("");
@@ -58,7 +58,7 @@ describe("<DataEditor />", () => {
   test("handles change events correctly", async () => {
     render(<DataEditor {...EXAMPLE_PROPS} />);
     const input = document.querySelector<HTMLInputElement>(
-      ".Spreadsheet__data-editor input"
+      ".Spreadsheet__data-editor input",
     );
     expect(input).not.toBeNull();
     if (!input) {

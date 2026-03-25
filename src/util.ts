@@ -37,7 +37,7 @@ export function range(end: number, start = 0, step = 1): number[] {
 /** Return whether given point is active */
 export function isActive(
   active: Types.StoreState["active"],
-  point: Point.Point
+  point: Point.Point,
 ): boolean {
   return Boolean(active && Point.isEqual(point, active));
 }
@@ -55,7 +55,7 @@ export function getOffsetRect(element: HTMLElement): Types.Dimensions {
 /** Write given data to clipboard with given event */
 export function writeTextToClipboard(
   event: ClipboardEvent,
-  data: string
+  data: string,
 ): void {
   event.clipboardData?.setData(PLAIN_TEXT_MIME, data);
 }
@@ -77,7 +77,7 @@ export function readTextFromClipboard(event: ClipboardEvent): string {
 export function getCellDimensions(
   point: Point.Point,
   rowDimensions: Types.StoreState["rowDimensions"] | undefined,
-  columnDimensions: Types.StoreState["columnDimensions"] | undefined
+  columnDimensions: Types.StoreState["columnDimensions"] | undefined,
 ): Types.Dimensions | undefined {
   const cellRowDimensions = rowDimensions && rowDimensions[point.row];
   const cellColumnDimensions =
@@ -95,17 +95,17 @@ export function getCellDimensions(
 export function getRangeDimensions(
   rowDimensions: Types.StoreState["rowDimensions"],
   columnDimensions: Types.StoreState["columnDimensions"],
-  range: PointRange
+  range: PointRange,
 ): Types.Dimensions | undefined {
   const startDimensions = getCellDimensions(
     range.start,
     rowDimensions,
-    columnDimensions
+    columnDimensions,
   );
   const endDimensions = getCellDimensions(
     range.end,
     rowDimensions,
-    columnDimensions
+    columnDimensions,
   );
   return (
     startDimensions &&
@@ -123,7 +123,7 @@ export function getSelectedDimensions(
   rowDimensions: Types.StoreState["rowDimensions"],
   columnDimensions: Types.StoreState["columnDimensions"],
   data: Matrix.Matrix<unknown>,
-  selected: Selection
+  selected: Selection,
 ): Types.Dimensions | undefined {
   const range = selected.toRange(data);
   return range
@@ -147,7 +147,7 @@ export function getCSV(data: Matrix.Matrix<Types.CellBase>): string {
 export function calculateSpreadsheetSize(
   data: Matrix.Matrix<unknown>,
   rowLabels?: string[],
-  columnLabels?: string[]
+  columnLabels?: string[],
 ): Matrix.Size {
   const { columns, rows } = Matrix.getSize(data);
   return {
@@ -159,7 +159,7 @@ export function calculateSpreadsheetSize(
 /** Should spreadsheet handle clipboard event */
 export function shouldHandleClipboardEvent(
   root: Element | null,
-  mode: Types.Mode
+  mode: Types.Mode,
 ): boolean {
   return root !== null && mode === "view" && isFocusedWithin(root);
 }

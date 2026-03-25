@@ -127,16 +127,16 @@ export const Controlled: StoryFn<Props<StringCell>> = (props) => {
           const nextRow = [...row];
           nextRow.length += 1;
           return nextRow;
-        })
+        }),
       ),
-    [setData]
+    [setData],
   );
 
   const removeColumn = React.useCallback(() => {
     setData((data) =>
       data.map((row) => {
         return row.slice(0, row.length - 1);
-      })
+      }),
     );
   }, [setData]);
 
@@ -146,7 +146,7 @@ export const Controlled: StoryFn<Props<StringCell>> = (props) => {
         const { columns } = Matrix.getSize(data);
         return [...data, Array(columns)];
       }),
-    [setData]
+    [setData],
   );
 
   const removeRow = React.useCallback(() => {
@@ -196,7 +196,7 @@ export const Readonly: StoryObj = {
     data: Matrix.set(
       { row: 0, column: 0 },
       { readOnly: true, value: "Read Only" },
-      createEmptyMatrix<StringCell>(INITIAL_ROWS, INITIAL_COLUMNS)
+      createEmptyMatrix<StringCell>(INITIAL_ROWS, INITIAL_COLUMNS),
     ),
   },
 };
@@ -211,7 +211,7 @@ export const WithAsyncCellData: StoryObj = {
         DataViewer: AsyncCellDataViewer,
         DataEditor: AsyncCellDataEditor,
       },
-      createEmptyMatrix<StringCell>(INITIAL_ROWS, INITIAL_COLUMNS)
+      createEmptyMatrix<StringCell>(INITIAL_ROWS, INITIAL_COLUMNS),
     ),
   },
 };
@@ -231,7 +231,7 @@ export const RangeCell: StoryObj = {
         DataViewer: RangeView,
         DataEditor: RangeEdit,
       },
-      createEmptyMatrix<NumberCell>(INITIAL_ROWS, INITIAL_COLUMNS)
+      createEmptyMatrix<NumberCell>(INITIAL_ROWS, INITIAL_COLUMNS),
     ),
   },
 };
@@ -247,7 +247,7 @@ export const WithSelectCell: StoryObj = {
         DataEditor: SelectEdit,
         className: "select-cell",
       },
-      createEmptyMatrix<StringCell>(INITIAL_ROWS, INITIAL_COLUMNS)
+      createEmptyMatrix<StringCell>(INITIAL_ROWS, INITIAL_COLUMNS),
     ),
   },
 };
@@ -261,7 +261,7 @@ export const WithCornerIndicator: StoryObj = {
 
 export const Filter: StoryFn<Props<StringCell>> = (props) => {
   const [data, setData] = React.useState(
-    EMPTY_DATA as Matrix.Matrix<StringCell>
+    EMPTY_DATA as Matrix.Matrix<StringCell>,
   );
   const [filter, setFilter] = React.useState("");
 
@@ -270,7 +270,7 @@ export const Filter: StoryFn<Props<StringCell>> = (props) => {
       const nextFilter = event.target.value;
       setFilter(nextFilter);
     },
-    [setFilter]
+    [setFilter],
   );
 
   /**
@@ -321,7 +321,7 @@ export const Filter: StoryFn<Props<StringCell>> = (props) => {
 
 export const ControlledSelection: StoryFn<Props<StringCell>> = (props) => {
   const [selected, setSelected] = React.useState<Selection>(
-    new EmptySelection()
+    new EmptySelection(),
   );
   const handleSelect = React.useCallback((selection: Selection) => {
     setSelected(selection);

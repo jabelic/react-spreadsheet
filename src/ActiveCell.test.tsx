@@ -39,7 +39,7 @@ describe("<ActiveCell />", () => {
     render(
       <context.Provider value={[INITIAL_STATE, DISPATCH_MOCK]}>
         <ActiveCell DataEditor={MOCK_DATA_EDITOR} />
-      </context.Provider>
+      </context.Provider>,
     );
     expect(document.querySelector(".Spreadsheet__active-cell")).toBeNull();
     expect(MOCK_DATA_EDITOR).toBeCalledTimes(0);
@@ -48,7 +48,7 @@ describe("<ActiveCell />", () => {
     render(
       <context.Provider value={[STATE_WITH_ACTIVE, DISPATCH_MOCK]}>
         <ActiveCell DataEditor={MOCK_DATA_EDITOR} />
-      </context.Provider>
+      </context.Provider>,
     );
     const activeCell = document.querySelector(".Spreadsheet__active-cell");
     expect(activeCell).not.toBeNull();
@@ -61,7 +61,7 @@ describe("<ActiveCell />", () => {
         value={[{ ...STATE_WITH_ACTIVE, mode: "edit" }, DISPATCH_MOCK]}
       >
         <ActiveCell DataEditor={MOCK_DATA_EDITOR} />
-      </context.Provider>
+      </context.Provider>,
     );
     const activeCell = document.querySelector(".Spreadsheet__active-cell");
     expect(activeCell).not.toBeNull();
@@ -75,7 +75,7 @@ describe("<ActiveCell />", () => {
         onChange: expect.any(Function),
         exitEditMode: expect.any(Function),
       },
-      {}
+      {},
     );
   });
   test("calls setCellData if value changed", () => {
@@ -84,7 +84,7 @@ describe("<ActiveCell />", () => {
         value={[{ ...STATE_WITH_ACTIVE, mode: "edit" }, DISPATCH_MOCK]}
       >
         <ActiveCell DataEditor={DataEditor} />
-      </context.Provider>
+      </context.Provider>,
     );
     const activeCell = document.querySelector(".Spreadsheet__active-cell");
     expect(activeCell).not.toBeNull();
@@ -96,14 +96,14 @@ describe("<ActiveCell />", () => {
     expect(DISPATCH_MOCK).toBeCalledWith(
       Actions.setCellData(Point.ORIGIN, {
         value: "test",
-      })
+      }),
     );
     rerender(
       <context.Provider
         value={[{ ...STATE_WITH_ACTIVE, mode: "view" }, DISPATCH_MOCK]}
       >
         <ActiveCell DataEditor={DataEditor} />
-      </context.Provider>
+      </context.Provider>,
     );
     expect(activeCell).not.toHaveClass("Spreadsheet__active-cell--edit");
   });
@@ -113,7 +113,7 @@ describe("<ActiveCell />", () => {
         value={[{ ...STATE_WITH_ACTIVE, mode: "edit" }, DISPATCH_MOCK]}
       >
         <ActiveCell DataEditor={MOCK_DATA_EDITOR} />
-      </context.Provider>
+      </context.Provider>,
     );
     const activeCell = document.querySelector(".Spreadsheet__active-cell");
     expect(activeCell).not.toBeNull();
@@ -123,7 +123,7 @@ describe("<ActiveCell />", () => {
         value={[{ ...STATE_WITH_ACTIVE, mode: "view" }, DISPATCH_MOCK]}
       >
         <ActiveCell DataEditor={MOCK_DATA_EDITOR} />
-      </context.Provider>
+      </context.Provider>,
     );
     expect(DISPATCH_MOCK).toBeCalledTimes(0);
     expect(activeCell).not.toHaveClass("Spreadsheet__active-cell--edit");

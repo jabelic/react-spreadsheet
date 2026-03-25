@@ -23,7 +23,7 @@ type CellType = Types.CellBase<Value>;
 
 function areEntireColumnsSelectionsEqual(
   a: unknown,
-  b: unknown
+  b: unknown,
 ): boolean | undefined {
   const isAInstance = a instanceof EntireColumnsSelection;
   const isBInstance = b instanceof EntireColumnsSelection;
@@ -39,7 +39,7 @@ function areEntireColumnsSelectionsEqual(
 
 function areEntireRowsSelectionsEqual(
   a: unknown,
-  b: unknown
+  b: unknown,
 ): boolean | undefined {
   const isAInstance = a instanceof EntireRowsSelection;
   const isBInstance = b instanceof EntireRowsSelection;
@@ -54,7 +54,7 @@ function areEntireRowsSelectionsEqual(
 
 function areEntireWorksheetSelectionsEqual(
   a: unknown,
-  b: unknown
+  b: unknown,
 ): boolean | undefined {
   const isAInstance = a instanceof EntireWorksheetSelection;
   const isBInstance = b instanceof EntireWorksheetSelection;
@@ -104,7 +104,7 @@ const EXAMPLE_CELL: CellType = { value: EXAMPLE_VALUE };
 const EXAMPLE_MODIFIED_DATA = Matrix.set(
   Point.ORIGIN,
   EXAMPLE_CELL,
-  EXAMPLE_DATA
+  EXAMPLE_DATA,
 );
 
 beforeAll(() => {
@@ -119,11 +119,11 @@ describe("<Spreadsheet />", () => {
     const table = safeQuerySelector(element, "table.Spreadsheet__table");
     const selected = safeQuerySelector(
       element,
-      ".Spreadsheet__floating-rect--selected"
+      ".Spreadsheet__floating-rect--selected",
     );
     const copied = safeQuerySelector(
       element,
-      ".Spreadsheet__floating-rect--copied"
+      ".Spreadsheet__floating-rect--copied",
     );
     // Check all sub elements are rendered correctly
     const trs = table.querySelectorAll("tr");
@@ -147,14 +147,14 @@ describe("<Spreadsheet />", () => {
         {...EXAMPLE_PROPS}
         onActivate={onActivate}
         onSelect={onSelect}
-      />
+      />,
     );
     // Get elements
     const element = getSpreadsheetElement();
     const cell = safeQuerySelector(element, "td");
     const selected = safeQuerySelector(
       element,
-      ".Spreadsheet__floating-rect--selected"
+      ".Spreadsheet__floating-rect--selected",
     );
     // Select a cell
     fireEvent.mouseDown(cell);
@@ -162,7 +162,7 @@ describe("<Spreadsheet />", () => {
     const activeCell = safeQuerySelector(element, ".Spreadsheet__active-cell");
     expect(activeCell).toHaveClass("Spreadsheet__active-cell--view");
     expect(cell.getBoundingClientRect()).toEqual(
-      activeCell?.getBoundingClientRect()
+      activeCell?.getBoundingClientRect(),
     );
     // Check selected is not hidden
     expect(selected).toHaveClass("Spreadsheet__floating-rect--hidden");
@@ -172,7 +172,7 @@ describe("<Spreadsheet />", () => {
     // Check onSelect is called
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(onSelect).toHaveBeenCalledWith(
-      new RangeSelection(new PointRange(Point.ORIGIN, Point.ORIGIN))
+      new RangeSelection(new PointRange(Point.ORIGIN, Point.ORIGIN)),
     );
   });
   test("pressing Enter when a cell is active enters to edit mode", () => {
@@ -274,11 +274,11 @@ describe("<Spreadsheet />", () => {
     const element = getSpreadsheetElement();
     const firstCell = safeQuerySelector(
       element,
-      "tr:nth-of-type(2) td:nth-of-type(1)"
+      "tr:nth-of-type(2) td:nth-of-type(1)",
     );
     const thirdCell = safeQuerySelector(
       element,
-      "tr:nth-of-type(3) td:nth-of-type(2)"
+      "tr:nth-of-type(3) td:nth-of-type(2)",
     );
     // Activate a cell
     fireEvent.mouseDown(firstCell);
@@ -291,7 +291,7 @@ describe("<Spreadsheet />", () => {
     // Check onSelect is called with the range of cells on selection
     expect(onSelect).toBeCalledTimes(1);
     expect(onSelect).toBeCalledWith(
-      new RangeSelection(new PointRange(Point.ORIGIN, { row: 1, column: 1 }))
+      new RangeSelection(new PointRange(Point.ORIGIN, { row: 1, column: 1 })),
     );
   });
   test("setting row labels changes row indicators labels", () => {
@@ -301,29 +301,29 @@ describe("<Spreadsheet />", () => {
     // Get row label elements.
     // Do not select from first row because it only contains corner and column indicators
     const rowLabelElements = element.querySelectorAll(
-      "tr:not(:first-child) th"
+      "tr:not(:first-child) th",
     );
     const rowLabels = Array.from(
       rowLabelElements,
-      (element) => element.textContent
+      (element) => element.textContent,
     );
     expect(rowLabels).toEqual(EXAMPLE_ROW_LABELS);
   });
   test("setting column labels changes colum indicators labels", () => {
     const EXAMPLE_COLUMN_LABELS = ["First", "Second", "Third", "Fourth"];
     render(
-      <Spreadsheet {...EXAMPLE_PROPS} columnLabels={EXAMPLE_COLUMN_LABELS} />
+      <Spreadsheet {...EXAMPLE_PROPS} columnLabels={EXAMPLE_COLUMN_LABELS} />,
     );
     const element = getSpreadsheetElement();
     // Get column label elements.
     // Select from first row as it holds all the column indicators
     // Do not select first child as it is corner indicator
     const columnLabelElements = element.querySelectorAll(
-      "tr:first-child th:not(:first-child)"
+      "tr:first-child th:not(:first-child)",
     );
     const columnLabels = Array.from(
       columnLabelElements,
-      (element) => element.textContent
+      (element) => element.textContent,
     );
     expect(columnLabels).toEqual(EXAMPLE_COLUMN_LABELS);
   });
@@ -334,13 +334,13 @@ describe("<Spreadsheet />", () => {
       <Spreadsheet
         {...EXAMPLE_PROPS}
         createFormulaParser={createFormulaParser1}
-      />
+      />,
     );
     rerender(
       <Spreadsheet
         {...EXAMPLE_PROPS}
         createFormulaParser={createFormulaParser2}
-      />
+      />,
     );
     expect(createFormulaParser1).toHaveBeenCalledTimes(1);
     expect(createFormulaParser1).toHaveBeenCalledWith(EXAMPLE_PROPS.data);
@@ -354,7 +354,7 @@ describe("<Spreadsheet />", () => {
         data={[
           [{ value: 1 }, { value: 2 }, { value: "=A1+B1" }, { value: "=C1" }],
         ]}
-      />
+      />,
     );
     const element = getSpreadsheetElement();
     const cells = element.querySelectorAll("td");
@@ -380,7 +380,7 @@ describe("<Spreadsheet />", () => {
     const element = getSpreadsheetElement();
     const rowIndicator = safeQuerySelector(
       element,
-      "tr:nth-child(2) .Spreadsheet__header"
+      "tr:nth-child(2) .Spreadsheet__header",
     );
     fireEvent.click(rowIndicator);
     expect(handleSelect).toBeCalledWith(new EntireRowsSelection(0, 0));
@@ -391,11 +391,11 @@ describe("<Spreadsheet />", () => {
     const element = getSpreadsheetElement();
     const firstRowIndicator = safeQuerySelector(
       element,
-      "tr:nth-child(2) .Spreadsheet__header"
+      "tr:nth-child(2) .Spreadsheet__header",
     );
     const secondRowIndicator = safeQuerySelector(
       element,
-      "tr:nth-child(3) .Spreadsheet__header"
+      "tr:nth-child(3) .Spreadsheet__header",
     );
     fireEvent.click(firstRowIndicator);
     handleSelect.mockClear();
@@ -410,7 +410,7 @@ describe("<Spreadsheet />", () => {
     const element = getSpreadsheetElement();
     const rowIndicator = safeQuerySelector(
       element,
-      "tr:nth-child(1) .Spreadsheet__header:nth-child(2)"
+      "tr:nth-child(1) .Spreadsheet__header:nth-child(2)",
     );
     fireEvent.click(rowIndicator);
     expect(handleSelect).toBeCalledWith(new EntireColumnsSelection(0, 0));
@@ -421,11 +421,11 @@ describe("<Spreadsheet />", () => {
     const element = getSpreadsheetElement();
     const firstColumnIndicator = safeQuerySelector(
       element,
-      "tr:nth-child(1) .Spreadsheet__header:nth-child(2)"
+      "tr:nth-child(1) .Spreadsheet__header:nth-child(2)",
     );
     const secondColumnIndicator = safeQuerySelector(
       element,
-      "tr:nth-child(1) .Spreadsheet__header:nth-child(3)"
+      "tr:nth-child(1) .Spreadsheet__header:nth-child(3)",
     );
     fireEvent.click(firstColumnIndicator);
     handleSelect.mockClear();
@@ -439,12 +439,12 @@ describe("<Spreadsheet />", () => {
       <Spreadsheet
         {...EXAMPLE_PROPS}
         selected={new EntireRowsSelection(0, 0)}
-      />
+      />,
     );
     const element = getSpreadsheetElement();
     const selected = safeQuerySelector(
       element,
-      ".Spreadsheet__floating-rect--selected"
+      ".Spreadsheet__floating-rect--selected",
     );
     expect(selected).not.toHaveClass("Spreadsheet__floating-rect--hidden");
   });
@@ -453,12 +453,12 @@ describe("<Spreadsheet />", () => {
       <Spreadsheet
         {...EXAMPLE_PROPS}
         selected={new EntireRowsSelection(0, 0)}
-      />
+      />,
     );
     const element = getSpreadsheetElement();
     const selected = safeQuerySelector(
       element,
-      ".Spreadsheet__floating-rect--selected"
+      ".Spreadsheet__floating-rect--selected",
     );
     expect(selected).not.toHaveClass("Spreadsheet__floating-rect--hidden");
   });
@@ -467,12 +467,12 @@ describe("<Spreadsheet />", () => {
       <Spreadsheet
         {...EXAMPLE_PROPS}
         selected={new EntireWorksheetSelection()}
-      />
+      />,
     );
     const element = getSpreadsheetElement();
     const selected = safeQuerySelector(
       element,
-      ".Spreadsheet__floating-rect--selected"
+      ".Spreadsheet__floating-rect--selected",
     );
     expect(selected).not.toHaveClass("Spreadsheet__floating-rect--hidden");
   });
@@ -488,7 +488,7 @@ describe("Spreadsheet Ref Methods", () => {
     const ref = React.createRef<SpreadsheetRef>();
 
     render(
-      <Spreadsheet {...EXAMPLE_PROPS} ref={ref} onActivate={onActivate} />
+      <Spreadsheet {...EXAMPLE_PROPS} ref={ref} onActivate={onActivate} />,
     );
 
     // Ensure ref is defined
@@ -524,7 +524,7 @@ describe("Spreadsheet Ref Methods", () => {
     const ref = React.createRef<SpreadsheetRef>();
 
     render(
-      <Spreadsheet {...EXAMPLE_PROPS} ref={ref} onActivate={onActivate} />
+      <Spreadsheet {...EXAMPLE_PROPS} ref={ref} onActivate={onActivate} />,
     );
 
     // Try to activate cell outside grid bounds
@@ -551,7 +551,7 @@ describe("Spreadsheet Ref Methods", () => {
 /** Like .querySelector() but throws for no match */
 function safeQuerySelector<T extends Element = Element>(
   node: ParentNode,
-  selector: string
+  selector: string,
 ): T {
   const element = node.querySelector<T>(selector);
   if (!element) {
@@ -562,7 +562,7 @@ function safeQuerySelector<T extends Element = Element>(
 
 /** Wrapper for expect(actual).not.toBeNull() with type assertion */
 function expectNotToBeNull<T>(
-  actual: T | null | undefined
+  actual: T | null | undefined,
 ): asserts actual is T {
   expect(actual).not.toBe(null);
 }
@@ -570,7 +570,7 @@ function expectNotToBeNull<T>(
 /** Like index of for HTMLCollection */
 function getHTMLCollectionIndexOf(
   collection: HTMLCollection,
-  element: Element
+  element: Element,
 ): number {
   const items = Array.from(collection);
   return items.indexOf(element);

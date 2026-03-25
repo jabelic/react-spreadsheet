@@ -27,16 +27,16 @@ const CornerIndicator: Types.CornerIndicatorComponent = ({
 export default CornerIndicator;
 
 export const enhance = (
-  CornerIndicatorComponent: Types.CornerIndicatorComponent
+  CornerIndicatorComponent: Types.CornerIndicatorComponent,
 ): React.FC<Omit<Types.CornerIndicatorProps, "selected" | "onSelect">> => {
   return function CornerIndicatorWrapper(props) {
     const dispatch = useDispatch();
     const selectEntireWorksheet = React.useCallback(
       () => dispatch(Actions.selectEntireWorksheet()),
-      [dispatch]
+      [dispatch],
     );
     const selected = useSelector(
-      (state) => state.selected instanceof EntireWorksheetSelection
+      (state) => state.selected instanceof EntireWorksheetSelection,
     );
     return (
       <CornerIndicatorComponent

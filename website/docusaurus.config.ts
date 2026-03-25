@@ -84,7 +84,7 @@ export default {
           autoConfiguration: true,
           typescript: false,
           deprecatedItemClassName: "deprecated",
-        }
+        },
       } satisfies Partial<docusaurusPluginTypedoc.PluginOptions>,
     ],
     [

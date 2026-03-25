@@ -19,7 +19,7 @@ function TabbedCodeBlock({ tabs }) {
             key={index}
             className={clsx(
               styles.codeTab,
-              activeTab === index && styles.codeTabActive
+              activeTab === index && styles.codeTabActive,
             )}
             onClick={() => setActiveTab(index)}
           >
@@ -135,7 +135,7 @@ export default function Home() {
 
   // Performant feature - larger data
   const [performantData, setPerformantData] = React.useState(
-    createEmptyMatrix(20, 10)
+    createEmptyMatrix(20, 10),
   );
 
   // Just Components feature - with rating data
@@ -164,7 +164,7 @@ export default function Home() {
             <Link
               className={clsx(
                 "button button--primary button--lg",
-                styles.heroButton
+                styles.heroButton,
               )}
               to={useBaseUrl("learn/")}
             >
@@ -173,7 +173,7 @@ export default function Home() {
             <a
               className={clsx(
                 "button button--outline button--primary button--lg",
-                styles.heroButton
+                styles.heroButton,
               )}
               href={useBaseUrl("storybook/")}
             >

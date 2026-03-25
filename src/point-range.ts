@@ -66,7 +66,7 @@ export class PointRange {
         row: mask.end.row < this.end.row ? mask.end.row : this.end.row,
         column:
           mask.end.column < this.end.column ? mask.end.column : this.end.column,
-      }
+      },
     );
   }
 

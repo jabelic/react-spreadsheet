@@ -15,7 +15,7 @@ const RowIndicator: Types.RowIndicatorComponent = ({
     (event: React.MouseEvent) => {
       onSelect(row, event.shiftKey);
     },
-    [onSelect, row]
+    [onSelect, row],
   );
 
   return (
@@ -34,17 +34,17 @@ const RowIndicator: Types.RowIndicatorComponent = ({
 export default RowIndicator;
 
 export const enhance = (
-  RowIndicatorComponent: Types.RowIndicatorComponent
+  RowIndicatorComponent: Types.RowIndicatorComponent,
 ): React.FC<Omit<Types.RowIndicatorProps, "selected" | "onSelect">> => {
   return function RowIndicatorWrapper(props) {
     const dispatch = useDispatch();
     const selected = useSelector((state) =>
-      state.selected.hasEntireRow(props.row)
+      state.selected.hasEntireRow(props.row),
     );
     const selectEntireRow = React.useCallback(
       (row: number, extend: boolean) =>
         dispatch(Actions.selectEntireRow(row, extend)),
-      [dispatch]
+      [dispatch],
     );
     return (
       <RowIndicatorComponent

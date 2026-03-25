@@ -13,12 +13,12 @@ describe("<Selected />", () => {
     render(
       <context.Provider value={[INITIAL_STATE, jest.fn()]}>
         <Selected />
-      </context.Provider>
+      </context.Provider>,
     );
   });
   expect(
     document.querySelector(
-      ".Spreadsheet__floating-rect.Spreadsheet__floating-rect--selected"
-    )
+      ".Spreadsheet__floating-rect.Spreadsheet__floating-rect--selected",
+    ),
   );
 });

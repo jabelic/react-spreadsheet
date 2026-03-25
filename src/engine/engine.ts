@@ -16,7 +16,7 @@ export class Model<Cell extends CellBase> {
     createFormulaParser: CreateFormulaParser,
     data: Matrix.Matrix<Cell>,
     referenceGraph?: PointGraph,
-    evaluatedData?: Matrix.Matrix<Cell>
+    evaluatedData?: Matrix.Matrix<Cell>,
   ) {
     this.createFormulaParser = createFormulaParser;
     this.data = data;
@@ -30,7 +30,7 @@ export class Model<Cell extends CellBase> {
 export function updateCellValue<Cell extends CellBase>(
   model: Model<Cell>,
   point: Point,
-  cell: Cell
+  cell: Cell,
 ): Model<Cell> {
   const nextData = Matrix.set(point, cell, model.data);
   const nextReferenceGraph = Formula.isFormulaValue(cell.value)
@@ -44,13 +44,13 @@ export function updateCellValue<Cell extends CellBase>(
     nextReferenceGraph,
     point,
     cell,
-    formulaParser
+    formulaParser,
   );
   return new Model(
     model.createFormulaParser,
     nextData,
     nextReferenceGraph,
-    nextEvaluatedData
+    nextEvaluatedData,
   );
 }
 
@@ -58,12 +58,12 @@ function updateReferenceGraph(
   referenceGraph: PointGraph,
   point: Point,
   cell: CellBase<string>,
-  data: Matrix.Matrix<CellBase>
+  data: Matrix.Matrix<CellBase>,
 ): PointGraph {
   const references = Formula.getReferences(
     Formula.extractFormula(cell.value),
     point,
-    data
+    data,
   );
   const nextReferenceGraph = referenceGraph.set(point, references);
   return nextReferenceGraph;
@@ -75,14 +75,14 @@ function evaluateCell<Cell extends CellBase>(
   referenceGraph: PointGraph,
   point: Point,
   cell: Cell,
-  formulaParser: FormulaParser
+  formulaParser: FormulaParser,
 ): Matrix.Matrix<Cell> {
   if (referenceGraph.hasCircularDependency(point)) {
     let visited = PointSet.from([point]);
     let nextEvaluatedData = Matrix.set(
       point,
       { ...cell, value: FormulaError.REF },
-      prevEvaluatedData
+      prevEvaluatedData,
     );
     for (const referrer of referenceGraph.getBackwardsRecursive(point)) {
       if (visited.has(referrer)) {
@@ -96,7 +96,7 @@ function evaluateCell<Cell extends CellBase>(
       nextEvaluatedData = Matrix.set(
         referrer,
         { ...referrerCell, value: FormulaError.REF },
-        nextEvaluatedData
+        nextEvaluatedData,
       );
     }
     return nextEvaluatedData;
@@ -134,7 +134,7 @@ function evaluateCell<Cell extends CellBase>(
  * @returns the spreadsheet reference graph
  */
 export function createReferenceGraph(
-  data: Matrix.Matrix<CellBase>
+  data: Matrix.Matrix<CellBase>,
 ): PointGraph {
   const entries: Array<[Point, PointSet]> = [];
   for (const [point, cell] of Matrix.entries(data)) {
@@ -142,7 +142,7 @@ export function createReferenceGraph(
       const references = Formula.getReferences(
         Formula.extractFormula(cell.value),
         point,
-        data
+        data,
       );
       entries.push([point, references]);
     }
@@ -153,7 +153,7 @@ export function createReferenceGraph(
 export function createEvaluatedData<Cell extends CellBase>(
   data: Matrix.Matrix<Cell>,
   referenceGraph: PointGraph,
-  createFormulaParser: CreateFormulaParser
+  createFormulaParser: CreateFormulaParser,
 ): Matrix.Matrix<Cell> {
   let evaluatedData = data;
   let formulaParser = createFormulaParser(evaluatedData);
@@ -171,12 +171,12 @@ export function createEvaluatedData<Cell extends CellBase>(
       const evaluatedValue = getFormulaComputedValue(
         cell.value,
         point,
-        formulaParser
+        formulaParser,
       );
       evaluatedData = Matrix.set(
         point,
         { ...cell, value: evaluatedValue },
-        evaluatedData
+        evaluatedData,
       );
       formulaParser = createFormulaParser(evaluatedData);
     }
@@ -189,7 +189,7 @@ export function createEvaluatedData<Cell extends CellBase>(
 export function getFormulaComputedValue(
   value: string,
   point: Point,
-  formulaParser: FormulaParser
+  formulaParser: FormulaParser,
 ): Value {
   const formula = Formula.extractFormula(value);
   try {
