@@ -246,7 +246,7 @@ describe("paste", () => {
     });
   });
 
-  test("keeps legacy behavior for quoted numeric single values", () => {
+  test("keeps literal double quotes for quoted numeric single values", () => {
     const state: Types.StoreState = {
       ...INITIAL_STATE,
       active: Point.ORIGIN,
@@ -257,7 +257,7 @@ describe("paste", () => {
     const nextState = reducer(state, Actions.paste('"123"'));
 
     expect(Matrix.get(Point.ORIGIN, nextState.model.data)).toEqual({
-      value: "123",
+      value: '"123"',
     });
   });
 

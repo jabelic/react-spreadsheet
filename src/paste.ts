@@ -4,28 +4,14 @@ import * as Types from "./types";
 /**
  * Preserve raw text for single-cell paste. Multi-cell paste uses a
  * clipboard-aware parser that only strips quotes from fields whose quoted
- * content actually contains separators or escaped quotes. Quoted numeric
- * single values keep the legacy behavior and are unquoted.
+ * content actually contains separators or escaped quotes.
  */
 export function parsePastedText(text: string): Matrix.Matrix<Types.CellBase> {
   if (/[\t\n\r]/.test(text)) {
     return splitClipboardText(text).map((row) => row.map((value) => ({ value })));
   }
 
-  return [[{ value: parseSinglePastedValue(text) }]];
-}
-
-function parseSinglePastedValue(text: string): string {
-  if (!text.startsWith('"') || !text.endsWith('"')) {
-    return text;
-  }
-
-  const unquoted = text.slice(1, -1);
-  return isNumericValue(unquoted) ? unquoted : text;
-}
-
-function isNumericValue(value: string): boolean {
-  return /^-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(value);
+  return [[{ value: text }]];
 }
 
 /**

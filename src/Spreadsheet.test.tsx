@@ -560,6 +560,28 @@ describe("Spreadsheet Ref Methods", () => {
     expect(dataViewer.textContent).toBe('"a"');
   });
 
+  test("paste preserves literal double quotes in a quoted numeric single value", () => {
+    const onChange = jest.fn();
+    render(
+      <Spreadsheet
+        {...EXAMPLE_PROPS}
+        onChange={onChange}
+      />
+    );
+    const element = getSpreadsheetElement();
+    const cell = safeQuerySelector(element, "td");
+    fireEvent.mouseDown(cell);
+
+    const clipboardData = {
+      getData: (type: string) => (type === "text/plain" ? '"123"' : ""),
+      setData: () => {},
+    };
+    fireEvent.paste(document, { clipboardData });
+
+    const dataViewer = safeQuerySelector(cell, ".Spreadsheet__data-viewer");
+    expect(dataViewer.textContent).toBe('"123"');
+  });
+
   test("ref is properly typed as SpreadsheetRef", () => {
     const ref = React.createRef<SpreadsheetRef>();
 

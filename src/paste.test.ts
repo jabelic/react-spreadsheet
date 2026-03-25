@@ -5,8 +5,8 @@ describe("parsePastedText()", () => {
     expect(parsePastedText('"Value"')).toEqual([[{ value: '"Value"' }]]);
   });
 
-  test("keeps legacy behavior for quoted numeric single values", () => {
-    expect(parsePastedText('"123"')).toEqual([[{ value: "123" }]]);
+  test("keeps literal double quotes for quoted numeric single values", () => {
+    expect(parsePastedText('"123"')).toEqual([[{ value: '"123"' }]]);
   });
 
   test("preserves literal quotes in simple quoted multi-cell fields", () => {
